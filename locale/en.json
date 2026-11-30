@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Plugin Portal",
+    "description": "Zero-dependency static portal that renders the @perrylink DeepSeek Harness plugin ecosystem as grouped cards — one page, no build step, no runtime framework."
+  }
+}

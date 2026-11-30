@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "插件门户",
+    "description": "零依赖的静态门户：把 @perrylink 的 DeepSeek Harness 插件生态按分组卡片渲染成单页，无构建步骤、无运行时框架。"
+  }
+}

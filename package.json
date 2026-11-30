@@ -10,5 +10,19 @@
   "scripts": {
     "test": "node scripts/verify-portal.mjs"
   },
-  "icon": "icon.svg"
+  "icon": "icon.svg",
+  "author": {
+    "name": "PerryLink",
+    "url": "https://github.com/PerryLink"
+  },
+  "files": [
+    "index.html",
+    "verify.html",
+    "data",
+    "docs",
+    "scripts",
+    "locale/*.json",
+    "icon.svg",
+    "screenshots.json"
+  ]
 }
