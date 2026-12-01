@@ -42,21 +42,6 @@
   },
   "levels": [
     {
-      "repo": "dsh-scaffold",
-      "entry": {
-        "status": "not-run",
-        "evidence": null
-      },
-      "flow": {
-        "status": "not-run",
-        "evidence": null
-      },
-      "boost": {
-        "status": "not-measured",
-        "evidence": null
-      }
-    },
-    {
       "repo": "dsh-check-pack",
       "entry": {
         "status": "not-run",
