@@ -5,10 +5,12 @@
   "description": "Zero-dependency static portal for the @perrylink DeepSeek Harness plugin ecosystem",
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "dsh": ">=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
   },
   "scripts": {
-    "test": "node scripts/verify-portal.mjs"
+    "test": "node scripts/verify-portal.mjs",
+    "check": "pnpm test"
   },
   "icon": "icon.svg",
   "author": {
@@ -24,5 +26,9 @@
     "locale/*.json",
     "icon.svg",
     "screenshots.json"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/dsh-plugin-portal.git"
+  }
 }
