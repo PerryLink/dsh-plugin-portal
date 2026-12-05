@@ -1,5 +1,4 @@
 {
-  "_source": "Synced copy of dsh-kit/data/repos.json (https://github.com/PerryLink/dsh-kit). That file is the source of truth for the roster, the star counts and each entry's maintenance `status`; re-copy it here to refresh this portal. Upstream sha256: 5adf0022c8d435f5e855780948a44bc4f73dd3c31debd9329a3c6d7085934735 (recorded 2026-11-21; scripts/verify-portal.mjs fails when the upstream file no longer hashes to this, or when the two rosters stop matching verbatim).",
   "updatedAt": "2026-11-04",
   "note": "Registry of the @perrylink dsh plugin ecosystem (99 plugin repos + this kit). Star counts re-read on 2026-10-19; `status` re-derived on 2026-10-31. `status` is the maintenance state: active, frozen (no new features, only real breakages fixed), retired (npm-deprecated). The roster rule is the same one plugins.txt uses: `dsh.bundle.patch` declared, published, and not retired.",
   "repos": [
@@ -228,9 +227,9 @@
       "status": "active"
     },
     {
-      "name": "dsh-param-repair",
-      "github": "https://github.com/PerryLink/dsh-param-repair",
-      "group": "开发工具",
+      "name": "dsh-translate",
+      "github": "https://github.com/PerryLink/dsh-translate",
+      "group": "集成",
       "role": "plugin",
       "star": 14,
       "status": "active"
@@ -787,5 +786,6 @@
       "star": 0,
       "status": "active"
     }
-  ]
+  ],
+  "_source": "Synced copy of dsh-kit/data/repos.json (https://github.com/PerryLink/dsh-kit). That file is the source of truth for the roster, the star counts and each entry's maintenance `status`; re-copy it here to refresh this portal. Upstream sha256: 7799187cddc4638f3977127e590b6f5a05730e12bfd2a4b0b3c7603d04e44488 (recorded 2026-12-06; scripts/verify-portal.mjs fails when the upstream file no longer hashes to this, or when the two rosters stop matching verbatim)."
 }
