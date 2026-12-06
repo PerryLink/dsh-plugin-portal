@@ -77,8 +77,8 @@
   }
   .card:hover { border-color: var(--accent); background: var(--panel-2); }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .name { color: var(--link); font-weight: 600; text-decoration: none; font-size: 15px; word-break: break-all; }
-  .name:hover { text-decoration: underline; }
+  .name { margin: 0; color: var(--text); font-weight: 600; font-size: 15px; word-break: break-word; }
+  .name .zh { color: var(--muted); font-weight: 400; font-size: 13px; }
   .star { color: var(--accent); font-weight: 700; white-space: nowrap; }
   .desc { margin: 0; color: var(--muted); font-size: 13px; flex: 1; }
   .desc.missing { color: var(--accent); font-style: italic; }
@@ -103,6 +103,57 @@
   .status { font-size: 11px; font-weight: 700; letter-spacing: .02em; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .status.frozen { background: #16324a; color: #9ecbff; border: 1px solid #274d70; }
   .status.retired { background: #47201f; color: #ffb4ae; border: 1px solid #6d3230; }
+  .status.active { background: #173a26; color: #a9e6bd; border: 1px solid #2c5a3d; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .toolbar input[type="search"], .toolbar select {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+  }
+  .toolbar input[type="search"] { flex: 1 1 260px; min-width: 0; }
+  .toolbar select { cursor: pointer; }
+  .toolbar input[type="search"]:focus, .toolbar select:focus { outline: none; border-color: var(--accent); }
+  .toolbar input[type="search"]::placeholder { color: var(--muted); }
+  .result-count { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+  .empty { margin: 40px 0; text-align: center; color: var(--muted); }
+  .empty strong { color: var(--text); }
+  .empty[hidden] { display: none; }
+  .detail { margin-top: 2px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .detail summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+  .detail summary:hover { color: var(--text); }
+  .detail-body { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; }
+  .links a { color: var(--link); }
+  .install {
+    display: block;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 12px;
+    color: var(--muted);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
   footer {
     text-align: center;
     color: var(--muted);
@@ -117,12 +168,21 @@
 <header>
   <h1>PerryLink DSH Plugin Portal <span class="zh">· 插件门户</span></h1>
   <p>One-page directory of the @perrylink DeepSeek Harness plugin ecosystem · DeepSeek Harness 插件生态总览</p>
-  <div class="stats">Showing <strong id="count">…</strong> plugins &amp; kit · 数据源自 data/repos.json · <a href="verify.html">Verify an attestation →</a></div>
+  <div class="stats">Showing <strong id="count">…</strong> / <strong id="total">…</strong> entries · 数据源自 <code>data/catalog.json</code> · <a href="verify.html">Verify an attestation →</a></div>
   <p class="disclaimer">非官方 · 非认证 · 非安全审计 / Not official, not a certification, not a security audit.</p>
 </header>
-<main id="grid"></main>
+<main>
+  <div class="toolbar" role="search">
+    <input id="search" type="search" placeholder="Search name, summary, tags…" aria-label="Search plugins" autocomplete="off" spellcheck="false">
+    <select id="group-filter" aria-label="Filter by group"><option value="">All groups</option></select>
+    <select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option></select>
+  </div>
+  <p id="result-count" class="result-count" aria-live="polite"></p>
+  <p id="empty" class="empty" hidden>No plugins match <strong id="empty-query"></strong>. Try a different keyword or clear the filters.</p>
+  <div id="grid"></div>
+</main>
 <footer>
-  Rendered from <code>data/repos.json</code> (synced from <a href="https://github.com/PerryLink/dsh-kit" target="_blank" rel="noopener">dsh-plugin-kit</a>).
+  Rendered from <code>data/catalog.json</code>, falling back to the <code>data/repos.json</code> roster (synced from <a href="https://github.com/PerryLink/dsh-kit" target="_blank" rel="noopener">dsh-plugin-kit</a>).
   Level chips are a read-only projection of <code>data/levels.json</code>; the portal never computes a level, ranks by one, or turns it into a certification.
   Star badges are live shields.io images; no self-hosted assets.
 </footer>
@@ -316,6 +376,58 @@ const GROUP_EN = {
   '治理': 'Governance',
 };
 
+// Catalog groups are stable English slugs. Keep both labels so the Chinese
+// family index stays readable next to the English UI.
+const GROUP_LABELS = {
+  compliance: { zh: '合规', en: 'Compliance' },
+  construction: { zh: '工程建设', en: 'Construction' },
+  customs: { zh: '报关', en: 'Customs' },
+  data: { zh: '数据', en: 'Data' },
+  desktop: { zh: '桌面', en: 'Desktop' },
+  dev: { zh: '开发工具', en: 'Developer tools' },
+  ecosystem: { zh: '生态', en: 'Ecosystem' },
+  esg: { zh: 'ESG', en: 'ESG' },
+  finance: { zh: '财务', en: 'Finance' },
+  governance: { zh: '治理', en: 'Governance' },
+  integration: { zh: '集成', en: 'Integration' },
+  legal: { zh: '法律', en: 'Legal' },
+  logistics: { zh: '物流', en: 'Logistics' },
+  medical: { zh: '医疗', en: 'Medical' },
+  observability: { zh: '观测', en: 'Observability' },
+  office: { zh: '办公', en: 'Office' },
+  other: { zh: '其他', en: 'Other' },
+  quality: { zh: '质量', en: 'Quality' },
+  research: { zh: '研究', en: 'Research' },
+  security: { zh: '安全', en: 'Security' },
+  session: { zh: '会话', en: 'Session' },
+  tender: { zh: '招投标', en: 'Tender' },
+  trade: { zh: '外贸', en: 'Foreign trade' },
+  ux: { zh: 'UX', en: 'UX' },
+  workflow: { zh: '工作流', en: 'Workflow' },
+};
+
+const STATUS_LABELS = {
+  active: { en: 'ACTIVE', zh: '活跃' },
+  frozen: { en: 'FROZEN', zh: '已冻结' },
+  retired: { en: 'RETIRED', zh: '已退役' },
+};
+
+const STATUS_ORDER = ['active', 'frozen', 'retired'];
+const SEARCH_DEBOUNCE_MS = 300;
+
+function groupLabels(group) {
+  if (GROUP_LABELS[group]) return GROUP_LABELS[group];
+  return { en: GROUP_EN[group] || '', zh: group };
+}
+
+function statusLabel(status) {
+  return STATUS_LABELS[status] ? STATUS_LABELS[status].en : String(status).toUpperCase();
+}
+
+function statusLabelZh(status) {
+  return STATUS_LABELS[status] ? STATUS_LABELS[status].zh : '';
+}
+
 // The stars badge must point at the repo's real owner: the roster carries
 // non-PerryLink entries (e.g. pan17/dsh-wechat), and a hardcoded owner renders
 // a 404 badge for every one of them.
@@ -396,123 +508,316 @@ async function loadLevels() {
   }
 }
 
-function card(repo, level) {
+function titleFromId(id) {
+  return id.replace(/^dsh-/, '').split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+}
+
+function summaryOf(entry, id) {
+  const en = typeof entry.summary_en === 'string' ? entry.summary_en.trim() : '';
+  const zh = typeof entry.summary_zh === 'string' ? entry.summary_zh.trim() : '';
+  if (zh && (!en || /[\u4e00-\u9fff]/.test(en))) return zh;
+  return en || zh || DESCRIPTIONS[id] || '';
+}
+
+function repoUrlOf(entry, id) {
+  const githubRepo = /^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/;
+  if (typeof entry.github === 'string' && githubRepo.test(entry.github)) return entry.github;
+  const repo = typeof entry.repo === 'string' ? entry.repo.trim() : '';
+  if (githubRepo.test(repo)) return repo;
+  const slug = /^[\w.-]+\/[\w.-]+$/.test(repo) ? repo : (id ? `PerryLink/${id}` : '');
+  return slug ? `https://github.com/${slug}` : '';
+}
+
+function normalizeEntry(entry) {
+  const id = String(entry.id || entry.name || '').trim();
+  const npmName = String(entry.npmName || entry.name || id).trim();
+  const display = entry.displayName && typeof entry.displayName === 'object' ? entry.displayName : {};
+  const displayEn = typeof display.en === 'string' ? display.en.trim() : '';
+  const displayZh = typeof display.zh === 'string' ? display.zh.trim() : '';
+  const displayName = displayEn || displayZh || titleFromId(id);
+  const tags = Array.isArray(entry.tags) ? entry.tags.map((tag) => String(tag)).filter(Boolean) : [];
+  const aliases = [];
+  if (Array.isArray(entry.aliases)) for (const alias of entry.aliases) aliases.push(String(alias));
+  else if (typeof entry.aliases === 'string' && entry.aliases.length > 0) aliases.push(entry.aliases);
+  aliases.push(id, id.replace(/^dsh-/, ''), id.replace(/-/g, ' '));
+  const summary = summaryOf(entry, id);
+  const group = String(entry.group || 'other');
+  const status = String(entry.status || 'active');
+  const star = Number.isInteger(entry.star) ? entry.star : null;
+  const haystack = [id, entry.name, entry.repo, npmName, displayEn, displayZh, entry.summary_en, entry.summary_zh, ...tags, ...aliases]
+    .filter((value) => typeof value === 'string' && value.length > 0)
+    .join(' ')
+    .toLowerCase();
+  return {
+    id,
+    npmName,
+    repoUrl: repoUrlOf(entry, id),
+    group,
+    status,
+    displayName,
+    displayZh: displayZh && displayZh !== displayName ? displayZh : '',
+    summary,
+    tags,
+    aliases,
+    star,
+    install: typeof entry.install === 'string' ? entry.install : '',
+    haystack,
+  };
+}
+
+async function loadCatalog() {
+  try {
+    const response = await fetch('data/catalog.json');
+    if (!response.ok) throw new Error(`data/catalog.json returned ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    console.warn(`dsh-plugin-portal: catalog unavailable (${error.message}) - falling back to the roster`);
+    return null;
+  }
+}
+
+async function loadRoster() {
+  try {
+    const response = await fetch('data/repos.json');
+    if (!response.ok) throw new Error(`data/repos.json returned ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    console.warn(`dsh-plugin-portal: roster unavailable (${error.message})`);
+    return null;
+  }
+}
+
+async function loadEntries() {
+  const [catalog, roster] = await Promise.all([loadCatalog(), loadRoster()]);
+  const rosterByName = new Map();
+  if (roster && Array.isArray(roster.repos)) {
+    for (const repo of roster.repos) {
+      if (repo && typeof repo.name === 'string') rosterByName.set(repo.name, repo);
+    }
+  }
+  const rows = catalog && Array.isArray(catalog.plugins) ? catalog.plugins
+    : catalog && Array.isArray(catalog.repos) ? catalog.repos
+      : [];
+  if (rows.length > 0) {
+    // The roster still carries the canonical GitHub URL and the star count;
+    // catalog rows are the source of the display fields.
+    return rows
+      .filter((row) => row && typeof row === 'object')
+      .map((row) => normalizeEntry({ ...(rosterByName.get(row.id) || {}), ...row }));
+  }
+  if (rosterByName.size > 0) {
+    return [...rosterByName.values()].map(normalizeEntry);
+  }
+  throw new Error('data/catalog.json and data/repos.json both failed to load');
+}
+
+function card(entry, level) {
   const article = document.createElement('article');
   article.className = 'card';
 
   const head = document.createElement('div');
   head.className = 'head';
 
-  const link = document.createElement('a');
-  link.className = 'name';
-  link.href = repo.github;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = repo.name;
+  const name = document.createElement('h3');
+  name.className = 'name';
+  name.textContent = entry.displayName;
+  if (entry.displayZh) {
+    const zh = document.createElement('span');
+    zh.className = 'zh';
+    zh.textContent = ` · ${entry.displayZh}`;
+    name.appendChild(zh);
+  }
 
-  const star = document.createElement('span');
-  star.className = 'star';
-  star.textContent = repo.star === null ? '\u2605 \u2014' : `\u2605 ${repo.star}`;
+  // `active` stays visible rather than implied: a frozen or retired entry must
+  // be distinguishable at a glance, and a missing chip would read as active.
+  const status = document.createElement('span');
+  status.className = `status ${entry.status}`;
+  status.textContent = statusLabel(entry.status);
+  const zhStatus = statusLabelZh(entry.status);
+  if (zhStatus) status.title = zhStatus;
 
-  head.appendChild(link);
-  head.appendChild(star);
+  head.appendChild(name);
+  head.appendChild(status);
 
   const desc = document.createElement('p');
   desc.className = 'desc';
-  // The roster (data/repos.json, synced from dsh-kit) can gain an entry
-  // before its blurb lands in DESCRIPTIONS. Surface that instead of silently
-  // rendering a placeholder that looks like real copy.
-  const description = DESCRIPTIONS[repo.name];
-  if (description === undefined) {
-    console.warn(`dsh-plugin-portal: no description for "${repo.name}" - the roster is ahead of DESCRIPTIONS; add a blurb and register it in scripts/verify-portal.mjs`);
-    desc.classList.add('missing');
-    desc.textContent = 'description not synced';
+  if (entry.summary) {
+    desc.textContent = entry.summary;
   } else {
-    desc.textContent = description;
+    desc.classList.add('missing');
+    desc.textContent = 'summary not synced';
   }
 
-  const badges = document.createElement('div');
-  badges.className = 'badges';
-
-  // Maintenance status, straight from the roster. `active` is the default and
-  // gets no chip: the point of the chip is that a reader cannot mistake a
-  // frozen or retired package for actively developed work.
-  if (repo.status === 'frozen' || repo.status === 'retired') {
+  const tags = document.createElement('div');
+  tags.className = 'tags';
+  for (const tag of entry.tags) {
     const chip = document.createElement('span');
-    chip.className = `status ${repo.status}`;
-    chip.textContent = repo.status === 'frozen' ? '\u{1F9CA} FROZEN' : '\u{1F6AB} RETIRED';
-    chip.title = repo.status === 'frozen'
-      ? 'No new features; only a real breakage gets fixed.'
-      : 'The host implements this natively and the package is npm-deprecated. Not installable from dsh-kit.';
-    badges.appendChild(chip);
+    chip.className = 'tag';
+    chip.textContent = tag;
+    tags.appendChild(chip);
   }
 
-  const starsImg = document.createElement('img');
-  starsImg.loading = 'lazy';
-  starsImg.src = starsBadge(repo);
-  starsImg.alt = `${repo.name} GitHub stars`;
+  const detail = document.createElement('details');
+  detail.className = 'detail';
+  const toggle = document.createElement('summary');
+  toggle.textContent = 'Links & install';
+  detail.appendChild(toggle);
 
-  const ratingImg = document.createElement('img');
-  ratingImg.loading = 'lazy';
-  ratingImg.src = ratingBadge(repo.star);
-  ratingImg.alt = `${repo.name} rating`;
+  const body = document.createElement('div');
+  body.className = 'detail-body';
 
-  badges.appendChild(starsImg);
-  badges.appendChild(ratingImg);
+  const links = document.createElement('div');
+  links.className = 'links';
+  if (entry.repoUrl) {
+    const github = document.createElement('a');
+    github.href = entry.repoUrl;
+    github.target = '_blank';
+    github.rel = 'noopener noreferrer';
+    github.textContent = 'GitHub ↗';
+    links.appendChild(github);
+  }
+  if (entry.npmName) {
+    const npm = document.createElement('a');
+    npm.href = `https://www.npmjs.com/package/${encodeURIComponent(entry.npmName)}`;
+    npm.target = '_blank';
+    npm.rel = 'noopener noreferrer';
+    npm.textContent = 'npm ↗';
+    links.appendChild(npm);
+  }
+  if (entry.star !== null) {
+    const stars = document.createElement('span');
+    stars.className = 'star';
+    stars.textContent = `★ ${entry.star}`;
+    links.appendChild(stars);
+  }
+  if (links.children.length > 0) body.appendChild(links);
 
+  if (entry.install) {
+    const install = document.createElement('code');
+    install.className = 'install';
+    install.textContent = entry.install;
+    body.appendChild(install);
+  }
+
+  const levels = levelChips(level);
+  if (levels) body.appendChild(levels);
+
+  detail.appendChild(body);
   article.appendChild(head);
   article.appendChild(desc);
-  const levels = levelChips(level);
-  if (levels) article.appendChild(levels);
-  article.appendChild(badges);
+  if (entry.tags.length > 0) article.appendChild(tags);
+  article.appendChild(detail);
   return article;
 }
 
 async function main() {
   const grid = document.getElementById('grid');
   const count = document.getElementById('count');
-  const levelsPromise = loadLevels();
-  const res = await fetch('data/repos.json');
-  if (!res.ok) throw new Error(`data/repos.json returned ${res.status}`);
-  const data = await res.json();
-  const repos = data.repos;
-  const levels = await levelsPromise;
-  count.textContent = String(repos.length);
+  const total = document.getElementById('total');
+  const search = document.getElementById('search');
+  const groupFilter = document.getElementById('group-filter');
+  const statusFilter = document.getElementById('status-filter');
+  const resultCount = document.getElementById('result-count');
+  const empty = document.getElementById('empty');
+  const emptyQuery = document.getElementById('empty-query');
 
-  const groups = [];
-  const byGroup = new Map();
-  for (const repo of repos) {
-    if (!byGroup.has(repo.group)) {
-      byGroup.set(repo.group, []);
-      groups.push(repo.group);
-    }
-    byGroup.get(repo.group).push(repo);
-  }
+  const [entries, levels] = await Promise.all([loadEntries(), loadLevels()]);
+  if (entries.length === 0) throw new Error('the catalog and roster are empty');
+  total.textContent = String(entries.length);
 
+  const groups = [...new Set(entries.map((entry) => entry.group))].sort((left, right) => {
+    const a = groupLabels(left);
+    const b = groupLabels(right);
+    return (a.en || a.zh || left).localeCompare(b.en || b.zh || right);
+  });
   for (const group of groups) {
-    const section = document.createElement('section');
-    section.className = 'group';
-
-    const heading = document.createElement('h2');
-    heading.textContent = group;
-    const en = document.createElement('span');
-    en.className = 'en';
-    en.textContent = GROUP_EN[group] || '';
-    heading.appendChild(en);
-    section.appendChild(heading);
-
-    const cards = document.createElement('div');
-    cards.className = 'cards';
-    for (const repo of byGroup.get(group)) cards.appendChild(card(repo, levels.get(repo.name)));
-    section.appendChild(cards);
-
-    grid.appendChild(section);
+    const option = document.createElement('option');
+    option.value = group;
+    const labels = groupLabels(group);
+    option.textContent = labels.zh && labels.zh !== labels.en ? `${labels.en || labels.zh} · ${labels.zh}` : (labels.en || labels.zh || group);
+    groupFilter.appendChild(option);
   }
+
+  const statuses = [...new Set(entries.map((entry) => entry.status))].sort((left, right) => {
+    const leftIndex = STATUS_ORDER.indexOf(left);
+    const rightIndex = STATUS_ORDER.indexOf(right);
+    return (leftIndex === -1 ? STATUS_ORDER.length : leftIndex) - (rightIndex === -1 ? STATUS_ORDER.length : rightIndex)
+      || left.localeCompare(right);
+  });
+  for (const value of statuses) {
+    const option = document.createElement('option');
+    option.value = value;
+    const zh = statusLabelZh(value);
+    option.textContent = zh ? `${statusLabel(value)} · ${zh}` : statusLabel(value);
+    statusFilter.appendChild(option);
+  }
+
+  function apply() {
+    const query = search.value.trim();
+    const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const filtered = entries.filter((entry) => {
+      if (groupFilter.value && entry.group !== groupFilter.value) return false;
+      if (statusFilter.value && entry.status !== statusFilter.value) return false;
+      return tokens.every((token) => entry.haystack.includes(token));
+    });
+
+    grid.textContent = '';
+    count.textContent = String(filtered.length);
+    resultCount.textContent = `${filtered.length} of ${entries.length} entries shown`;
+    empty.hidden = filtered.length !== 0;
+    emptyQuery.textContent = query ? `“${query}”` : 'the selected filters';
+
+    const byGroup = new Map();
+    for (const entry of filtered) {
+      if (!byGroup.has(entry.group)) byGroup.set(entry.group, []);
+      byGroup.get(entry.group).push(entry);
+    }
+    for (const [group, list] of byGroup) {
+      const section = document.createElement('section');
+      section.className = 'group';
+
+      const heading = document.createElement('h2');
+      const labels = groupLabels(group);
+      heading.textContent = labels.en || labels.zh || group;
+      if (labels.zh && labels.zh !== heading.textContent) {
+        const zh = document.createElement('span');
+        zh.className = 'en';
+        zh.textContent = labels.zh;
+        heading.appendChild(zh);
+      }
+      section.appendChild(heading);
+
+      const cards = document.createElement('div');
+      cards.className = 'cards';
+      for (const entry of list) cards.appendChild(card(entry, levels.get(entry.id)));
+      section.appendChild(cards);
+      grid.appendChild(section);
+    }
+  }
+
+  let timer = null;
+  search.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(apply, SEARCH_DEBOUNCE_MS);
+  });
+  search.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      search.value = '';
+      clearTimeout(timer);
+      apply();
+    } else if (event.key === 'Enter') {
+      clearTimeout(timer);
+      apply();
+    }
+  });
+  groupFilter.addEventListener('change', apply);
+  statusFilter.addEventListener('change', apply);
+  apply();
 }
 
 main().catch((error) => {
   document.getElementById('grid').textContent =
-    `Failed to load the roster: ${error.message}. Serve this directory over HTTP (e.g. \`python -m http.server\`) to view the portal.`;
+    `Failed to load the catalog: ${error.message}. Serve this directory over HTTP (e.g. \`python -m http.server\`) to view the portal.`;
 });
 </script>
 </body>
