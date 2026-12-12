@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-portal",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Zero-dependency static portal for the @perrylink DeepSeek Harness plugin ecosystem",
   "license": "Apache-2.0",
