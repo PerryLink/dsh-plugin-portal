@@ -34,7 +34,6 @@
 
 पोर्टल [`dsh-kit/data/repos.json`](https://github.com/PerryLink/dsh-kit/blob/main/data/repos.json) द्वारा ट्रैक की गई पूरी रजिस्ट्री रेंडर करता है: हर roster प्रविष्टि, प्लगइन के साथ `dsh-scaffold` इंफ्रा रिपॉज़िटरी। हर कार्ड में repo का **नाम**, **एक-पंक्ति विवरण**, **★ संख्या**, दो **shields.io बैज** (GitHub की लाइव स्टार्स + एक स्थिर रेटिंग बैज) और **GitHub लिंक** दिखता है। प्रामाणिक गिनतियाँ `node scripts/verify-portal.mjs` छापता है (README जान-बूझकर कोई स्थिर संख्या नहीं रखता)।
 [![dshfind](https://dshfind.com/api/badge/PerryLink/dsh-plugin-portal?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-plugin-portal?ref=badge)
-[![npm](https://img.shields.io/npm/v/dsh-plugin-portal)](https://www.npmjs.com/package/dsh-plugin-portal)
 [![CI](https://github.com/PerryLink/dsh-plugin-portal/actions/workflows/ci.yml/badge.svg)](https://github.com/PerryLink/dsh-plugin-portal/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 

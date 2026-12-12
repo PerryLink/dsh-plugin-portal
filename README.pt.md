@@ -34,7 +34,6 @@
 
 O portal renderiza o registro completo rastreado por [`dsh-kit/data/repos.json`](https://github.com/PerryLink/dsh-kit/blob/main/data/repos.json): cada entrada do roster, os plugins mais o repositório de infraestrutura `dsh-scaffold`. Cada cartão mostra o **nome** do repo, uma **descrição de uma linha**, seu **número de ★**, dois **badges do shields.io** (estrelas do GitHub ao vivo + um badge de avaliação estático) e o **link do GitHub**. As contagens autoritativas são impressas por `node scripts/verify-portal.mjs` (o README evita deliberadamente congelar um número).
 [![dshfind](https://dshfind.com/api/badge/PerryLink/dsh-plugin-portal?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-plugin-portal?ref=badge)
-[![npm](https://img.shields.io/npm/v/dsh-plugin-portal)](https://www.npmjs.com/package/dsh-plugin-portal)
 [![CI](https://github.com/PerryLink/dsh-plugin-portal/actions/workflows/ci.yml/badge.svg)](https://github.com/PerryLink/dsh-plugin-portal/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 

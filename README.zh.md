@@ -34,9 +34,10 @@
 
 门户渲染 [`dsh-kit/data/repos.json`](https://github.com/PerryLink/dsh-kit/blob/main/data/repos.json) 记录的完整清单：每一个名册条目，即全部插件加上 `dsh-scaffold` 基建仓库。每张卡片展示仓库**名称**、**一句话简介**、**★ 数**、两个 **shields.io 徽章**（实时 GitHub 星标 + 一个静态评分徽章）以及 **GitHub 链接**。权威计数由 `node scripts/verify-portal.mjs` 打印（README 刻意不携带任何冻结数字）。
 [![dshfind](https://dshfind.com/api/badge/PerryLink/dsh-plugin-portal?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-plugin-portal?ref=badge)
-[![npm](https://img.shields.io/npm/v/dsh-plugin-portal)](https://www.npmjs.com/package/dsh-plugin-portal)
 [![CI](https://github.com/PerryLink/dsh-plugin-portal/actions/workflows/ci.yml/badge.svg)](https://github.com/PerryLink/dsh-plugin-portal/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+
+> **不是可安装插件，也不在 npm 上。** 本仓是静态站；npm 上的 `dsh-plugin-portal` 属于无关的第三方包。
 
 ## 分组导航
 
