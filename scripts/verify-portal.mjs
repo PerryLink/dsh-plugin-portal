@@ -28,6 +28,11 @@
 //      and renders an expired/withdrawn record as stale/withdrawn - never valid;
 //  11. index.html renders the optional levels row, shows no empty badge, and
 //      links evidence when a record has one.
+//  12. data/catalog.json is the generated search snapshot: `count` matches the
+//      rows, ids and repos are unique, every row carries the display fields the
+//      cards render, and the file is identical to the sibling dsh-kit snapshot
+//      when that checkout is present. Self-consistency alone is asserted on a
+//      bare portal checkout, so the gate stays green there.
 //
 // Usage: node scripts/verify-portal.mjs [--root <dir>] [--quiet]
 //   --root  verify a different tree (used to drive the negative cases)
@@ -628,6 +633,101 @@ if (probe !== null && html !== null) {
   else ok('check 11: index.html renders the optional level row from data/levels.json (no empty badges, evidence linked)')
 }
 
+// ------------------------------------------------- 12. catalog snapshot
+// data/catalog.json is generated from the dsh-kit family roster by
+// `dsh-kit/scripts/gen-catalog.mjs` and rendered directly by index.html (with
+// the roster as its fallback). A duplicated or half-copied row is
+// user-visible, so the snapshot is checked here even on a bare portal
+// checkout; the sibling kit copy is the generator's other output, and when that
+// checkout exists both files must agree exactly or the portal serves a
+// different catalog than the one kit gates.
+const CATALOG_STATUS = new Set(['active', 'frozen', 'retired'])
+const catalogPath = join(ROOT, 'data', 'catalog.json')
+let catalog = null
+if (!existsSync(catalogPath)) {
+  fail('check 12: data/catalog.json is missing')
+} else {
+  try {
+    catalog = JSON.parse(readText(catalogPath))
+  } catch (error) {
+    fail(`check 12: data/catalog.json does not parse: ${error.message}`)
+  }
+}
+
+if (catalog !== null) {
+  const problems = []
+  if (catalog.schema !== 'dsh-catalog/1') problems.push(`schema must be "dsh-catalog/1" (got ${JSON.stringify(catalog.schema)})`)
+  if (typeof catalog.generatedAt !== 'string' || Number.isNaN(Date.parse(catalog.generatedAt))) {
+    problems.push('generatedAt must be an ISO timestamp')
+  }
+  const rows = Array.isArray(catalog.plugins) ? catalog.plugins : null
+  const rowCount = rows === null ? 0 : rows.length
+  if (rows === null) {
+    problems.push('plugins must be an array')
+  } else {
+    if (rows.length === 0) problems.push('plugins must not be empty')
+    if (catalog.count !== rows.length) problems.push(`count ${catalog.count} does not match plugins.length ${rows.length}`)
+    const ids = new Set()
+    const repos = new Set()
+    for (const [index, row] of rows.entries()) {
+      const at = `plugins[${index}]`
+      if (row === null || typeof row !== 'object' || Array.isArray(row)) {
+        problems.push(`${at} must be an object`)
+        continue
+      }
+      for (const field of ['id', 'repo', 'npmName', 'summary_en', 'group', 'status', 'install']) {
+        if (typeof row[field] !== 'string' || row[field].trim().length === 0) problems.push(`${at}.${field} must be a non-empty string`)
+      }
+      for (const field of ['zh', 'en']) {
+        if (typeof row.displayName?.[field] !== 'string' || row.displayName[field].trim().length === 0) {
+          problems.push(`${at}.displayName.${field} must be a non-empty string`)
+        }
+      }
+      if (!Array.isArray(row.tags) || row.tags.length === 0) problems.push(`${at}.tags must be a non-empty array`)
+      if (typeof row.status === 'string' && !CATALOG_STATUS.has(row.status)) {
+        problems.push(`${at}.status "${row.status}" is outside active|frozen|retired`)
+      }
+      if (row.updatedAt !== undefined && row.updatedAt !== '' && (typeof row.updatedAt !== 'string' || Number.isNaN(Date.parse(row.updatedAt)))) {
+        problems.push(`${at}.updatedAt must be an ISO timestamp or empty`)
+      }
+      if (typeof row.id === 'string' && row.id.length > 0) {
+        if (ids.has(row.id)) problems.push(`duplicate catalog id "${row.id}"`)
+        else ids.add(row.id)
+      }
+      if (typeof row.repo === 'string' && row.repo.length > 0) {
+        if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(row.repo)) problems.push(`${at}.repo "${row.repo}" is not an <owner>/<repo> slug`)
+        if (repos.has(row.repo)) problems.push(`duplicate catalog repo "${row.repo}"`)
+        else repos.add(row.repo)
+      }
+    }
+  }
+
+  // Parity with the generator's other output. A portal-only checkout (CI) has
+  // no sibling, so cross-repo parity reports skip instead of failing there.
+  const kitCatalogPath = resolve(ROOT, '..', 'dsh-kit', 'data', 'catalog.json')
+  let kitCatalog = null
+  if (existsSync(kitCatalogPath)) {
+    try {
+      kitCatalog = JSON.parse(readText(kitCatalogPath))
+    } catch (error) {
+      problems.push(`sibling dsh-kit/data/catalog.json does not parse: ${error.message}`)
+    }
+  }
+  if (kitCatalog !== null && JSON.stringify(canon(catalog)) !== JSON.stringify(canon(kitCatalog))) {
+    problems.push(
+      `data/catalog.json differs from the sibling dsh-kit snapshot (${rowCount} rows here vs ${Array.isArray(kitCatalog.plugins) ? kitCatalog.plugins.length : '?'} there) - regenerate with dsh-kit/scripts/gen-catalog.mjs and commit both copies`,
+    )
+  }
+
+  if (problems.length > 0) {
+    for (const problem of problems) fail(`check 12: ${problem}`)
+  } else {
+    ok(`check 12: data/catalog.json is self-consistent (${rowCount} rows, count matches, unique ids/repos, required display fields non-empty)`)
+    if (kitCatalog === null) skip('check 12: sibling dsh-kit catalog absent - cross-repo parity is not verifiable on this runner')
+    else ok('check 12: data/catalog.json is identical to the sibling dsh-kit snapshot')
+  }
+}
+
 // ----------------------------------------------------------------- reporting
 for (const message of notices) console.log(`note ${message}`)
 if (failures.length > 0) {
@@ -635,4 +735,4 @@ if (failures.length > 0) {
   for (const message of failures) console.error(`  - ${message}`)
   process.exit(1)
 }
-console.log('\nverify-portal: PASS (roster + inline script + upstream parity + counts + levels + attestations + verify page)')
+console.log('\nverify-portal: PASS (roster + inline script + upstream parity + counts + levels + attestations + verify page + catalog snapshot)')

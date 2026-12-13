@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.0.10] - 2026-12-13
+
+### Fixed
+
+- `data/catalog.json` is now generated from the current `dsh-kit/data/family.json` active roster (172 entries) instead of a stale dated preflight batch; the kit and portal copies are regenerated from the same bytes and must match.
+- `verify-portal.mjs` check 12 guards the snapshot: `count` equals the row count, ids and repos are unique, required display fields are non-empty, and the file is identical to the sibling `dsh-kit/data/catalog.json` when that checkout is present (self-consistency only on a bare checkout).
+
 ## [1.0.9] - 2026-12-13
 
 ### Fixed

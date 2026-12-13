@@ -21,7 +21,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="dsh-plugin-portal का संरचना चित्र: dsh-kit/data/repos.json को data/repos.json में ज्यों का त्यों कॉपी किया जाता है (_source में sha256); index.html 99 समूहित कार्ड रेंडर करता है जबकि verify.html ऑफ़लाइन data/levels.json और मिरर किया data/attestations.json पढ़ता है; node scripts/verify-portal.mjs बिना निर्भरता check 1–11 चलाकर गिनतियाँ छापता है">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="dsh-plugin-portal का संरचना चित्र: dsh-kit/data/repos.json को data/repos.json में ज्यों का त्यों कॉपी किया जाता है (_source में sha256); index.html 99 समूहित कार्ड रेंडर करता है जबकि verify.html ऑफ़लाइन data/levels.json और मिरर किया data/attestations.json पढ़ता है; node scripts/verify-portal.mjs बिना निर्भरता check 1–12 चलाकर गिनतियाँ छापता है">
 </picture>
 
 *संरचना: data/repos.json → index.html / verify.html → गेट। चित्र के लेबल असली पथ, फ़ाइल नाम और गेट कमांड हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए है।*
@@ -96,6 +96,7 @@ dsh-plugin-portal/
 ├── index.html              # 单文件门户（内联 CSS/JS，无外部运行时依赖）
 ├── verify.html             # attestationId 只读查验（零依赖、静态、无构建）
 ├── data/repos.json         # 从 dsh-kit/data/repos.json 复制的清单（见 _source 注释）
+├── data/catalog.json       # 由 dsh-kit/scripts/gen-catalog.mjs 从 family.json 的 active 仓生成的搜索快照（与 kit 侧逐字一致）
 ├── data/levels.json        # 三层采用深度的只读投影（不计算 level）
 ├── data/attestations.json  # 标准仓 publish/attestations/index.json 的镜像
 ├── scripts/verify-portal.mjs # 零依赖门禁（roster + levels + attestations + pages）
@@ -135,7 +136,8 @@ npm test                         # same gate, no install step (package.json has 
 8. कि `data/levels.json` केवल roster repos का संदर्भ देता है, उन सबको कवर करता है, प्रति-स्तर status enum का उपयोग करता है, और हर `runtime` / `measured` / `manual` status के साथ एक `https` `evidence.url` है — `not-run` को कभी पास तक उन्नत नहीं किया जाता;
 9. कि `data/attestations.json` मानक-रिपॉज़िटरी सूचकांक को अनूठे `attestationId`s, असली `expiresAt` तिथियों, हर रिकॉर्ड के लिए विवरण और **कहीं भी कोई `level` फ़ील्ड नहीं** के साथ मिरर करता है (ग्रेड adoption level के लिए ऑर्थोगोनल है);
 10. कि `verify.html` parse होता है, उसी दृश्य में 非官方 · 非认证 · 非安全审计 दिखाता है, और समाप्त या वापस लिए गए रिकॉर्ड को `stale` / `withdrawn` वर्गीकृत करता है — कभी `valid` नहीं;
-11. कि `index.html` `data/levels.json` से वैकल्पिक level पंक्ति रेंडर करता है, खाली बैज की जगह `not-run` / `not-measured` दिखाता है, और जब किसी रिकॉर्ड के पास साक्ष्य हो तो उसे लिंक करता है।
+11. कि `index.html` `data/levels.json` से वैकल्पिक level पंक्ति रेंडर करता है, खाली बैज की जगह `not-run` / `not-measured` दिखाता है, और जब किसी रिकॉर्ड के पास साक्ष्य हो तो उसे लिंक करता है;
+12. कि `data/catalog.json` जनरेट किया गया खोज स्नैपशॉट है — `count` पंक्तियों से मेल खाता है, id और repo अद्वितीय हैं, हर पंक्ति में कार्ड द्वारा दिखाए जाने वाले डिस्प्ले फ़ील्ड मौजूद हैं, और sibling `dsh-kit/data/catalog.json` मौजूद होने पर प्रतिलिपि उससे बिल्कुल मेल खाती है (साफ़ checkout केवल स्व-संगति जाँचता है, इसलिए runner जिस फ़ाइल को नहीं देख सकता उसके कारण गेट लाल नहीं होता)।
 
 कार्ड पढ़ते समय दो व्यवहार जानने लायक हैं: स्टार्स बैज का owner roster प्रविष्टि के अपने `github` URL से आता है, और बिना blurb वाली roster प्रविष्टि चुपचाप placeholder कॉपी दिखाने के बजाय दृश्यमान **`description not synced`** मार्कर (accent, italic) और एक `console.warn` दिखाती है।
 

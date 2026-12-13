@@ -21,7 +21,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="Structure diagram for dsh-plugin-portal: dsh-kit/data/repos.json is copied verbatim into data/repos.json (with a _source sha256); index.html renders the grouped cards while verify.html reads data/levels.json and the mirrored data/attestations.json offline; node scripts/verify-portal.mjs runs checks 1 to 11 with zero dependencies and prints the counts">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="Structure diagram for dsh-plugin-portal: dsh-kit/data/repos.json is copied verbatim into data/repos.json (with a _source sha256); index.html renders the grouped cards while verify.html reads data/levels.json and the mirrored data/attestations.json offline; node scripts/verify-portal.mjs runs checks 1 to 12 with zero dependencies and prints the counts">
 </picture>
 
 *Structure: data/repos.json → index.html / verify.html → gate. Labels inside the diagram are real paths, file names and the gate command, so one picture serves all five languages.*
@@ -100,6 +100,7 @@ dsh-plugin-portal/
 ├── index.html              # 单文件门户（内联 CSS/JS，无外部运行时依赖）
 ├── verify.html             # attestationId 只读查验（零依赖、静态、无构建）
 ├── data/repos.json         # 从 dsh-kit/data/repos.json 复制的清单（见 _source 注释）
+├── data/catalog.json       # 由 dsh-kit/scripts/gen-catalog.mjs 从 family.json 的 active 仓生成的搜索快照（与 kit 侧逐字一致）
 ├── data/levels.json        # 三层采用深度的只读投影（不计算 level）
 ├── data/attestations.json  # 标准仓 publish/attestations/index.json 的镜像
 ├── scripts/verify-portal.mjs # 零依赖门禁（roster + levels + attestations + pages）
@@ -109,9 +110,11 @@ dsh-plugin-portal/
 
 `data/repos.json` is **not** the source of truth: [`dsh-kit/data/repos.json`](https://github.com/PerryLink/dsh-kit/blob/main/data/repos.json) owns the roster and star counts. To refresh this portal, re-copy that file over `data/repos.json`.
 
+`data/catalog.json` is generated, never hand-edited: `node dsh-kit/scripts/gen-catalog.mjs` reads `dsh-kit/data/family.json` (every `active` repo), writes the kit snapshot and this copy from the same bytes, and `node dsh-kit/scripts/gen-catalog.mjs --check` reports drift without writing. `frozen` / `retired` / external entries stay in `family.json` and out of the catalog, which is the installable search surface.
+
 ## 本地预览 / Local preview
 
-Open over HTTP (the pages fetch `data/repos.json`, `data/levels.json` and `data/attestations.json`, which file:// blocks):
+Open over HTTP (the pages fetch `data/catalog.json`, `data/repos.json`, `data/levels.json` and `data/attestations.json`, which file:// blocks):
 
 ```sh
 python -m http.server 8080
@@ -139,7 +142,8 @@ It prints the authoritative counts (entries, groups, per-group) and checks:
 8. `data/levels.json` only references roster repos, covers every one of them, uses the per-level status enum, and every `runtime` / `measured` / `manual` status carries an `https` `evidence.url` — `not-run` is never upgraded to a pass;
 9. `data/attestations.json` mirrors the standard-repository index with unique `attestationId`s, real `expiresAt` dates, detail for every record, and **no `level` field anywhere** (a grade is orthogonal to an adoption level);
 10. `verify.html` parses, shows 非官方 · 非认证 · 非安全审计 in the same view, and classifies an expired or withdrawn record as `stale` / `withdrawn` — never `valid`;
-11. `index.html` renders the optional level row from `data/levels.json`, shows `not-run` / `not-measured` rather than an empty badge, and links evidence when a record has one.
+11. `index.html` renders the optional level row from `data/levels.json`, shows `not-run` / `not-measured` rather than an empty badge, and links evidence when a record has one;
+12. `data/catalog.json` is the generated search snapshot — `count` matches the rows, ids and repos are unique, every row carries the display fields the cards render, and the copy is identical to the sibling `dsh-kit/data/catalog.json` when that checkout is present (a bare checkout only asserts self-consistency, so the gate never fails for a file the runner cannot see).
 
 Two behaviors worth knowing when reading a card: the star badge owner comes from the roster entry's own `github` URL, and a roster entry with no blurb renders the visible **`description not synced`** marker (accent, italic) plus one `console.warn` instead of silently showing placeholder copy.
 

@@ -21,7 +21,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="Diagrama de estructura de dsh-plugin-portal: dsh-kit/data/repos.json se copia tal cual en data/repos.json (con un sha256 en _source); index.html renderiza 99 tarjetas agrupadas mientras verify.html lee data/levels.json y el espejo data/attestations.json sin conexión; node scripts/verify-portal.mjs ejecuta las comprobaciones 1 a 11 sin dependencias e imprime los recuentos">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="Diagrama de estructura de dsh-plugin-portal: dsh-kit/data/repos.json se copia tal cual en data/repos.json (con un sha256 en _source); index.html renderiza 99 tarjetas agrupadas mientras verify.html lee data/levels.json y el espejo data/attestations.json sin conexión; node scripts/verify-portal.mjs ejecuta las comprobaciones 1 a 12 sin dependencias e imprime los recuentos">
 </picture>
 
 *Estructura: data/repos.json → index.html / verify.html → compuerta. Las etiquetas del diagrama son rutas, nombres de archivo y el comando de la compuerta reales, por eso una sola imagen sirve para los cinco idiomas.*
@@ -94,6 +94,7 @@ dsh-plugin-portal/
 ├── index.html              # 单文件门户（内联 CSS/JS，无外部运行时依赖）
 ├── verify.html             # attestationId 只读查验（零依赖、静态、无构建）
 ├── data/repos.json         # 从 dsh-kit/data/repos.json 复制的清单（见 _source 注释）
+├── data/catalog.json       # 由 dsh-kit/scripts/gen-catalog.mjs 从 family.json 的 active 仓生成的搜索快照（与 kit 侧逐字一致）
 ├── data/levels.json        # 三层采用深度的只读投影（不计算 level）
 ├── data/attestations.json  # 标准仓 publish/attestations/index.json 的镜像
 ├── scripts/verify-portal.mjs # 零依赖门禁（roster + levels + attestations + pages）
@@ -133,7 +134,8 @@ Imprime los recuentos autoritativos (entradas, grupos, por grupo) y comprueba:
 8. que `data/levels.json` solo referencia repos del roster, cubre todos ellos, usa el enum de estado por nivel, y cada estado `runtime` / `measured` / `manual` lleva un `evidence.url` `https` — `not-run` nunca se asciende a aprobado;
 9. que `data/attestations.json` replica el índice del repositorio estándar con `attestationId`s únicos, fechas `expiresAt` reales, detalle para cada registro y **ningún campo `level` en ninguna parte** (un grado es ortogonal a un nivel de adopción);
 10. que `verify.html` parsea, muestra 非官方 · 非认证 · 非安全审计 en la misma vista, y clasifica un registro caducado o retirado como `stale` / `withdrawn` — nunca `valid`;
-11. que `index.html` renderiza la fila opcional de nivel desde `data/levels.json`, muestra `not-run` / `not-measured` en lugar de un badge vacío y enlaza la evidencia cuando un registro la tiene.
+11. que `index.html` renderiza la fila opcional de nivel desde `data/levels.json`, muestra `not-run` / `not-measured` en lugar de un badge vacío y enlaza la evidencia cuando un registro la tiene;
+12. que `data/catalog.json` es la instantánea de búsqueda generada — `count` coincide con las filas, los ids y repos son únicos, cada fila lleva los campos de visualización que renderizan las tarjetas, y la copia es idéntica a la instantánea hermana `dsh-kit/data/catalog.json` cuando ese checkout existe (un checkout limpio solo comprueba la coherencia interna, así que la compuerta nunca falla por un archivo que el runner no puede ver).
 
 Dos comportamientos que conviene conocer al leer una tarjeta: el owner del badge de estrellas procede de la propia URL `github` de la entrada del roster, y una entrada del roster sin blurb renderiza el marcador visible **`description not synced`** (acento, cursiva) más un `console.warn` en lugar de mostrar silenciosamente texto de relleno.
 

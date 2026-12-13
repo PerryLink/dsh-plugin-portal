@@ -21,7 +21,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="dsh-plugin-portal 结构图：dsh-kit/data/repos.json 逐字复制为 data/repos.json（附 _source sha256）；index.html 渲染 99 张分组卡片，verify.html 离线读取 data/levels.json 与镜像的 data/attestations.json；node scripts/verify-portal.mjs 零依赖运行 check 1 到 11 并打印计数">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="dsh-plugin-portal 结构图：dsh-kit/data/repos.json 逐字复制为 data/repos.json（附 _source sha256）；index.html 渲染 99 张分组卡片，verify.html 离线读取 data/levels.json 与镜像的 data/attestations.json；node scripts/verify-portal.mjs 零依赖运行 check 1 到 12 并打印计数">
 </picture>
 
 *结构：data/repos.json → index.html / verify.html → 门禁。图中的标注都是真实路径、文件名与门禁命令，因此一张图能服务全部五种语言。*
@@ -96,6 +96,7 @@ dsh-plugin-portal/
 ├── index.html              # 单文件门户（内联 CSS/JS，无外部运行时依赖）
 ├── verify.html             # attestationId 只读查验（零依赖、静态、无构建）
 ├── data/repos.json         # 从 dsh-kit/data/repos.json 复制的清单（见 _source 注释）
+├── data/catalog.json       # 由 dsh-kit/scripts/gen-catalog.mjs 从 family.json 的 active 仓生成的搜索快照（与 kit 侧逐字一致）
 ├── data/levels.json        # 三层采用深度的只读投影（不计算 level）
 ├── data/attestations.json  # 标准仓 publish/attestations/index.json 的镜像
 ├── scripts/verify-portal.mjs # 零依赖门禁（roster + levels + attestations + pages）
@@ -135,7 +136,8 @@ npm test                         # same gate, no install step (package.json has 
 8. `data/levels.json` 只引用名册仓库、覆盖其中每一个、使用每级的状态枚举，且每个 `runtime` / `measured` / `manual` 状态都带 `https` 的 `evidence.url`——`not-run` 绝不升级为通过；
 9. `data/attestations.json` 镜像标准仓库索引，`attestationId` 唯一、`expiresAt` 为真实日期、每条记录都有详情，并且**任何地方都没有 `level` 字段**（等级与采用深度正交）；
 10. `verify.html` 可以解析，在同一视图中显示 非官方 · 非认证 · 非安全审计，并把过期或撤回的记录归类为 `stale` / `withdrawn`——绝不归类为 `valid`；
-11. `index.html` 从 `data/levels.json` 渲染可选的等级行，显示 `not-run` / `not-measured` 而非空徽章，并在记录带证据时链接证据。
+11. `index.html` 从 `data/levels.json` 渲染可选的等级行，显示 `not-run` / `not-measured` 而非空徽章，并在记录带证据时链接证据；
+12. `data/catalog.json` 是由 `dsh-kit/scripts/gen-catalog.mjs` 从 `family.json` 的 active 仓生成的搜索快照——`count` 与行数一致、id 与 repo 均不重复、每行都带卡片渲染所需的显示字段；存在同级 `dsh-kit/data/catalog.json` 时两份快照必须逐字一致（纯净检出只做自洽断言，因此门禁不会因为 runner 看不到的文件而变红）。
 
 读卡片时有两个值得知道的行为：星标徽章的 owner 来自名册条目自己的 `github` URL；没有简介的名册条目会渲染可见的 **`description not synced`** 标记（强调色、斜体）并输出一条 `console.warn`，而不是静默显示占位文案。
 
