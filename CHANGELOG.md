@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.0.11] - 2026-12-13
+
+### Changed
+
+- `data/catalog.json` regenerated from the converged `dsh-kit/data/family.json` roster: 172 → 174 entries. The new rows are `advisers` (npm `dsh-advisers`) and `jevcore` (npm `jevcore-dsh`), two active repositories that were missing from the family roster; check 12 keeps the snapshot self-consistent and identical to the sibling `dsh-kit` copy.
+- Version bump to `1.0.11`.
+
 ## [1.0.10] - 2026-12-13
 
 ### Fixed
