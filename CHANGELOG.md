@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.0.13] - 2026-12-13
+
+### Changed
+
+- Regenerated the catalog snapshot after the third real-asset batch (checkpoint-rewind, memento, autotier, reach, talk, etc.).
 ## [1.0.12] - 2026-12-13
 
 ### Changed
