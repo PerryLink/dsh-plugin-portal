@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.0.18] - 2026-12-13
+
+### Changed
+
+- Regenerated the catalog snapshot after tool-result asset batches P–S and the third repro-audit fix batch.
 ## [1.0.17] - 2026-12-13
 
 ### Changed
