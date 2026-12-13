@@ -28,7 +28,9 @@
 
 ## 生态总览 / Ecosystem overview
 
-![dsh-plugin-portal: a real terminal run of node scripts/verify-portal.mjs on a bare checkout — checks 1, 2, 4 and 9 pass, check 6 skips without the sibling dsh-kit, the gate prints the live counts, and ends with verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
+![dsh-plugin-portal: a illustrative terminal-output render of node scripts/verify-portal.mjs on a bare checkout — checks 1, 2, 4 and 9 pass, check 6 skips without the sibling dsh-kit, the gate prints the live counts, and ends with verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: node scripts/verify-portal.mjs re-run on 2026-11-21 from a bare checkout — check 6 skips because the sibling dsh-kit is absent, exactly as on a CI runner. Real stdout, no network calls.*
 

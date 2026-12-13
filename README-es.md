@@ -28,7 +28,7 @@
 
 ## Panorama del ecosistema
 
-![dsh-plugin-portal: ejecución real en terminal de node scripts/verify-portal.mjs en un checkout limpio — las comprobaciones 1, 2, 4 y 9 pasan, la 6 se omite sin el checkout hermano dsh-kit, los recuentos muestran 99 entradas en 18 grupos y la compuerta termina con verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
+![dsh-plugin-portal: mockup ilustrativo (salida real renderizada) en terminal de node scripts/verify-portal.mjs en un checkout limpio — las comprobaciones 1, 2, 4 y 9 pasan, la 6 se omite sin el checkout hermano dsh-kit, los recuentos muestran 99 entradas en 18 grupos y la compuerta termina con verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
 
 *Animación: node scripts/verify-portal.mjs re-ejecutado el 2026-11-21 desde un checkout limpio — la comprobación 6 se omite porque falta el checkout hermano dsh-kit, exactamente como en un runner de CI. stdout real, sin llamadas de red.*
 

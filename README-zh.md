@@ -28,7 +28,7 @@
 
 ## 生态总览
 
-![dsh-plugin-portal 真实终端运行 node scripts/verify-portal.mjs（纯净检出）：check 1、2、4、9 通过，check 6 因无同级 dsh-kit 而 skip，计数显示 99 条 roster、18 个分组，最后 verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
+![dsh-plugin-portal 终端输出示意渲染 node scripts/verify-portal.mjs（纯净检出）：check 1、2、4、9 通过，check 6 因无同级 dsh-kit 而 skip，计数显示 99 条 roster、18 个分组，最后 verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
 
 *动图：从纯净检出执行 node scripts/verify-portal.mjs 于 2026-11-21 的复跑——check 6 因同级 dsh-kit 缺席而 skip，与 CI runner 上完全一致。真实 stdout，不联网。*
 

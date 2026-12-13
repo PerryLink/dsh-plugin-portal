@@ -28,7 +28,9 @@
 
 ## पारिस्थितिकी अवलोकन
 
-![dsh-plugin-portal: साफ़ checkout पर node scripts/verify-portal.mjs का असली टर्मिनल रन — check 1, 2, 4, 9 पास, sibling dsh-kit न होने पर check 6 skip, गिनती 99 प्रविष्टियाँ 18 समूहों में, और अंत verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
+![dsh-plugin-portal: साफ़ checkout पर node scripts/verify-portal.mjs का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर — check 1, 2, 4, 9 पास, sibling dsh-kit न होने पर check 6 skip, गिनती 99 प्रविष्टियाँ 18 समूहों में, और अंत verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
+
+*इलस्ट्रेटिव मॉकअप — वास्तविक कमांड आउटपुट से रेंडर किए गए फ़्रेम; यह स्क्रीनशॉट नहीं है।*
 
 *एनिमेशन: 2026-11-21 को साफ़ checkout से node scripts/verify-portal.mjs का दोबारा रन — sibling dsh-kit न होने से check 6 skip होता है, ठीक CI runner की तरह। असली stdout, कोई नेटवर्क कॉल नहीं।*
 

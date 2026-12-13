@@ -3,12 +3,14 @@
     "path": "docs/assets/dsh-plugin-portal-hero.png",
     "kind": "hero",
     "alt": "dsh-plugin-portal documentation card",
-    "caption": "Generated documentation baseline; replace with a real run."
+    "caption": "Illustrative mockup: Generated documentation baseline; replace with a recorded run.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-plugin-portal-demo.gif",
     "kind": "demo",
     "alt": "dsh-plugin-portal documentation preview",
-    "caption": "Generated documentation preview."
+    "caption": "Illustrative mockup: Generated documentation preview.",
+    "illustrative": true
   }
 ]
