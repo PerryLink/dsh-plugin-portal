@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-hero-en-dark.webp">
-  <img src="docs/assets/dsh-plugin-portal-hero-en-light.webp" width="100%" alt="dsh-plugin-portal: प्लगइन पारिस्थितिकी के लिए एक स्थिर पृष्ठ — data/repos.json से 18 समूहों में 99 roster कार्ड, index.html में इनलाइन CSS/JS और कोई build चरण नहीं, verify.html attestationId रिकॉर्ड केवल-पढ़न जाँचता है, और node scripts/verify-portal.mjs गिनतियाँ छापता है">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-hero-en-light.webp" width="100%" alt="dsh-plugin-portal: प्लगइन पारिस्थितिकी के लिए एक स्थिर पृष्ठ — data/repos.json से 18 समूहों में 99 roster कार्ड, index.html में इनलाइन CSS/JS और कोई build चरण नहीं, verify.html attestationId रिकॉर्ड केवल-पढ़न जाँचता है, और node scripts/verify-portal.mjs गिनतियाँ छापता है">
 </picture>
 
 # dsh-plugin-portal
@@ -21,14 +21,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="dsh-plugin-portal का संरचना चित्र: dsh-kit/data/repos.json को data/repos.json में ज्यों का त्यों कॉपी किया जाता है (_source में sha256); index.html 99 समूहित कार्ड रेंडर करता है जबकि verify.html ऑफ़लाइन data/levels.json और मिरर किया data/attestations.json पढ़ता है; node scripts/verify-portal.mjs बिना निर्भरता check 1–11 चलाकर गिनतियाँ छापता है">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="dsh-plugin-portal का संरचना चित्र: dsh-kit/data/repos.json को data/repos.json में ज्यों का त्यों कॉपी किया जाता है (_source में sha256); index.html 99 समूहित कार्ड रेंडर करता है जबकि verify.html ऑफ़लाइन data/levels.json और मिरर किया data/attestations.json पढ़ता है; node scripts/verify-portal.mjs बिना निर्भरता check 1–11 चलाकर गिनतियाँ छापता है">
 </picture>
 
 *संरचना: data/repos.json → index.html / verify.html → गेट। चित्र के लेबल असली पथ, फ़ाइल नाम और गेट कमांड हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए है।*
 
 ## पारिस्थितिकी अवलोकन
 
-![dsh-plugin-portal: साफ़ checkout पर node scripts/verify-portal.mjs का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर — check 1, 2, 4, 9 पास, sibling dsh-kit न होने पर check 6 skip, गिनती 99 प्रविष्टियाँ 18 समूहों में, और अंत verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
+![dsh-plugin-portal: साफ़ checkout पर node scripts/verify-portal.mjs का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर — check 1, 2, 4, 9 पास, sibling dsh-kit न होने पर check 6 skip, गिनती 99 प्रविष्टियाँ 18 समूहों में, और अंत verify-portal: PASS](https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-demo.gif)
 
 *इलस्ट्रेटिव मॉकअप — वास्तविक कमांड आउटपुट से रेंडर किए गए फ़्रेम; यह स्क्रीनशॉट नहीं है।*
 
@@ -257,3 +257,8 @@ npm test                         # same gate, no install step (package.json has 
 - सार्वजनिक शिक्षण प्रति: [dsh-plugin-guide/guide/standards.md](https://github.com/PerryLink/dsh-plugin-guide/blob/main/guide/standards.md)
 - `dsh-plugin-doctor` अपनी JSON रिपोर्ट में ENTRY प्रक्षेपण दिखाता है; `dsh-plugin-certification` समझाता है कि उसके A–D ग्रेड levels के लिए ऑर्थोगोनल क्यों हैं।
 - मशीन-पठनीय `spec/levels.json` और ऑडिट टूल निजी `dsh-standards` परियोजना में रहते हैं (ड्राफ़्ट; मेंटेनर से पूछें)। यह पोर्टल वह spec न भेजता है न दोबारा लागू करता है: यह केवल `data/levels.json` में मिरर किए लेबल रेंडर करता है, और `verify.html` मिरर किया attestation सूचकांक पढ़ता है। पोर्टल केवल-पढ़न है: न level की गणना करता है, न प्रमाणन।
+
+## संगतता
+
+- DeepSeek Harness: `dsh-v0.3.0-rc.1` (2026-12-13 को सत्यापित)
+- Node और रनटाइम आवश्यकताएँ: `package.json#engines` देखें; होस्ट अनुबंध `docs/compatibility.md` में

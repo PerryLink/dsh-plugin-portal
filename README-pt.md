@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-hero-en-dark.webp">
-  <img src="docs/assets/dsh-plugin-portal-hero-en-light.webp" width="100%" alt="dsh-plugin-portal: uma página estática para o ecossistema de plugins — data/repos.json alimenta 99 cartões do roster em 18 grupos, index.html traz CSS/JS inline sem etapa de build, verify.html consulta registros attestationId somente leitura e node scripts/verify-portal.mjs imprime as contagens">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-hero-en-light.webp" width="100%" alt="dsh-plugin-portal: uma página estática para o ecossistema de plugins — data/repos.json alimenta 99 cartões do roster em 18 grupos, index.html traz CSS/JS inline sem etapa de build, verify.html consulta registros attestationId somente leitura e node scripts/verify-portal.mjs imprime as contagens">
 </picture>
 
 # dsh-plugin-portal
@@ -21,14 +21,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="Diagrama de estrutura do dsh-plugin-portal: dsh-kit/data/repos.json é copiado literalmente para data/repos.json (com um sha256 em _source); index.html renderiza 99 cartões agrupados enquanto verify.html lê data/levels.json e o espelho data/attestations.json offline; node scripts/verify-portal.mjs executa as verificações 1 a 11 sem dependências e imprime as contagens">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="Diagrama de estrutura do dsh-plugin-portal: dsh-kit/data/repos.json é copiado literalmente para data/repos.json (com um sha256 em _source); index.html renderiza 99 cartões agrupados enquanto verify.html lê data/levels.json e o espelho data/attestations.json offline; node scripts/verify-portal.mjs executa as verificações 1 a 11 sem dependências e imprime as contagens">
 </picture>
 
 *Estrutura: data/repos.json → index.html / verify.html → portão. Os rótulos do diagrama são caminhos, nomes de arquivo e o comando do portão reais, então uma única imagem serve aos cinco idiomas.*
 
 ## Visão geral do ecossistema
 
-![dsh-plugin-portal: mockup ilustrativo (saída real renderizada) no terminal de node scripts/verify-portal.mjs em um checkout limpo — as verificações 1, 2, 4 e 9 passam, a 6 é omitida sem o checkout irmão dsh-kit, as contagens mostram 99 entradas em 18 grupos e o portão termina com verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
+![dsh-plugin-portal: mockup ilustrativo (saída real renderizada) no terminal de node scripts/verify-portal.mjs em um checkout limpo — as verificações 1, 2, 4 e 9 passam, a 6 é omitida sem o checkout irmão dsh-kit, as contagens mostram 99 entradas em 18 grupos e o portão termina com verify-portal: PASS](https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-demo.gif)
 
 *Animado: node scripts/verify-portal.mjs reexecutado em 2026-11-21 a partir de um checkout limpo — a verificação 6 é omitida porque o checkout irmão dsh-kit está ausente, exatamente como em um runner de CI. stdout real, sem chamadas de rede.*
 
@@ -255,3 +255,8 @@ O ecossistema caminha para três **profundidades de adoção**, não notas: **DS
 - Cópia pública de ensino: [dsh-plugin-guide/guide/standards.md](https://github.com/PerryLink/dsh-plugin-guide/blob/main/guide/standards.md)
 - `dsh-plugin-doctor` expõe uma projeção ENTRY em seu relatório JSON; `dsh-plugin-certification` explica por que seus graus A–D são ortogonais aos níveis.
 - O `spec/levels.json` legível por máquina e a ferramenta de auditoria vivem no projeto privado `dsh-standards` (rascunho; pergunte ao mantenedor). Este portal não envia nem reimplementa essa spec: apenas renderiza os rótulos espelhados em `data/levels.json`, e `verify.html` lê o índice de atestações espelhado. O portal é somente leitura: não calcula o level nem certifica nada.
+
+## Compatibilidade
+
+- DeepSeek Harness: `dsh-v0.3.0-rc.1` (verificado em 2026-12-13)
+- Requisitos de Node e runtime: ver `package.json#engines`; contrato do host em `docs/compatibility.md`

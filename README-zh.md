@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-plugin-portal-hero-zh-light.webp" width="100%" alt="dsh-plugin-portal：一页看完整插件生态 —— data/repos.json 提供 99 张 roster 卡片、分入 18 个分组，index.html 单文件内联 CSS/JS、无构建步骤，verify.html 只读查验 attestationId 记录，计数由 node scripts/verify-portal.mjs 打印">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-hero-zh-light.webp" width="100%" alt="dsh-plugin-portal：一页看完整插件生态 —— data/repos.json 提供 99 张 roster 卡片、分入 18 个分组，index.html 单文件内联 CSS/JS、无构建步骤，verify.html 只读查验 attestationId 记录，计数由 node scripts/verify-portal.mjs 打印">
 </picture>
 
 # dsh-plugin-portal
@@ -21,14 +21,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="dsh-plugin-portal 结构图：dsh-kit/data/repos.json 逐字复制为 data/repos.json（附 _source sha256）；index.html 渲染 99 张分组卡片，verify.html 离线读取 data/levels.json 与镜像的 data/attestations.json；node scripts/verify-portal.mjs 零依赖运行 check 1 到 11 并打印计数">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="dsh-plugin-portal 结构图：dsh-kit/data/repos.json 逐字复制为 data/repos.json（附 _source sha256）；index.html 渲染 99 张分组卡片，verify.html 离线读取 data/levels.json 与镜像的 data/attestations.json；node scripts/verify-portal.mjs 零依赖运行 check 1 到 11 并打印计数">
 </picture>
 
 *结构：data/repos.json → index.html / verify.html → 门禁。图中的标注都是真实路径、文件名与门禁命令，因此一张图能服务全部五种语言。*
 
 ## 生态总览
 
-![dsh-plugin-portal 终端输出示意渲染 node scripts/verify-portal.mjs（纯净检出）：check 1、2、4、9 通过，check 6 因无同级 dsh-kit 而 skip，计数显示 99 条 roster、18 个分组，最后 verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
+![dsh-plugin-portal 终端输出示意渲染 node scripts/verify-portal.mjs（纯净检出）：check 1、2、4、9 通过，check 6 因无同级 dsh-kit 而 skip，计数显示 99 条 roster、18 个分组，最后 verify-portal: PASS](https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-demo.gif)
 
 *动图：从纯净检出执行 node scripts/verify-portal.mjs 于 2026-11-21 的复跑——check 6 因同级 dsh-kit 缺席而 skip，与 CI runner 上完全一致。真实 stdout，不联网。*
 
@@ -257,3 +257,8 @@ npm test                         # same gate, no install step (package.json has 
 - 公开教学副本：[dsh-plugin-guide/guide/standards.md](https://github.com/PerryLink/dsh-plugin-guide/blob/main/guide/standards.md)
 - `dsh-plugin-doctor` 在其 JSON 报告中给出 ENTRY 投影；`dsh-plugin-certification` 解释了为什么它的 A–D 等级与这些层级正交。
 - 机器可读的 `spec/levels.json` 与审计工具位于私有的 `dsh-standards` 项目（草案；请向维护者索取）。本门户不发布也不重新实现该 spec：它只渲染 `data/levels.json` 中镜像的标签，`verify.html` 读取镜像的认证索引。本门户只读展示，不计算 level、不做认证。
+
+## 兼容性
+
+- DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
+- Node 与运行时要求：见 `package.json#engines`；宿主契约见 `docs/compatibility.md`

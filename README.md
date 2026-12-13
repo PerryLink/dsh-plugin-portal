@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-hero-en-dark.webp">
-  <img src="docs/assets/dsh-plugin-portal-hero-en-light.webp" width="100%" alt="dsh-plugin-portal: one static page for the plugin ecosystem — data/repos.json feeds the grouped roster cards, index.html ships inline CSS/JS with no build step, verify.html looks up attestationId records read-only, and node scripts/verify-portal.mjs prints the counts">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-hero-en-light.webp" width="100%" alt="dsh-plugin-portal: one static page for the plugin ecosystem — data/repos.json feeds the grouped roster cards, index.html ships inline CSS/JS with no build step, verify.html looks up attestationId records read-only, and node scripts/verify-portal.mjs prints the counts">
 </picture>
 
 # dsh-plugin-portal
@@ -21,14 +21,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="Structure diagram for dsh-plugin-portal: dsh-kit/data/repos.json is copied verbatim into data/repos.json (with a _source sha256); index.html renders the grouped cards while verify.html reads data/levels.json and the mirrored data/attestations.json offline; node scripts/verify-portal.mjs runs checks 1 to 11 with zero dependencies and prints the counts">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="Structure diagram for dsh-plugin-portal: dsh-kit/data/repos.json is copied verbatim into data/repos.json (with a _source sha256); index.html renders the grouped cards while verify.html reads data/levels.json and the mirrored data/attestations.json offline; node scripts/verify-portal.mjs runs checks 1 to 11 with zero dependencies and prints the counts">
 </picture>
 
 *Structure: data/repos.json → index.html / verify.html → gate. Labels inside the diagram are real paths, file names and the gate command, so one picture serves all five languages.*
 
 ## 生态总览 / Ecosystem overview
 
-![dsh-plugin-portal: a illustrative terminal-output render of node scripts/verify-portal.mjs on a bare checkout — checks 1, 2, 4 and 9 pass, check 6 skips without the sibling dsh-kit, the gate prints the live counts, and ends with verify-portal: PASS](docs/assets/dsh-plugin-portal-demo.gif)
+![dsh-plugin-portal: a illustrative terminal-output render of node scripts/verify-portal.mjs on a bare checkout — checks 1, 2, 4 and 9 pass, check 6 skips without the sibling dsh-kit, the gate prints the live counts, and ends with verify-portal: PASS](https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-demo.gif)
 
 *Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
@@ -261,3 +261,8 @@ The ecosystem is moving to three **adoption depths**, not grades: **DSH-ENTRY** 
 - Public teaching copy: [dsh-plugin-guide/guide/standards.md](https://github.com/PerryLink/dsh-plugin-guide/blob/main/guide/standards.md)
 - `dsh-plugin-doctor` exposes an ENTRY projection in its JSON report; `dsh-plugin-certification` explains why its A–D grades are orthogonal to the levels.
 - The machine-readable `spec/levels.json` and the audit tool live in the private `dsh-standards` project (draft; ask the maintainer). This portal does not ship or reimplement that spec: it only renders the labels mirrored in `data/levels.json`, and `verify.html` reads the mirrored attestation index. 本门户只读展示，不计算 level、不做认证。
+
+## 兼容性
+
+- DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
+- Node 与运行时要求：见 `package.json#engines`；宿主契约见 `docs/compatibility.md`
