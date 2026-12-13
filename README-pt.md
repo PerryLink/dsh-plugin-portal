@@ -256,6 +256,24 @@ O ecossistema caminha para três **profundidades de adoção**, não notas: **DS
 - `dsh-plugin-doctor` expõe uma projeção ENTRY em seu relatório JSON; `dsh-plugin-certification` explica por que seus graus A–D são ortogonais aos níveis.
 - O `spec/levels.json` legível por máquina e a ferramenta de auditoria vivem no projeto privado `dsh-standards` (rascunho; pergunte ao mantenedor). Este portal não envia nem reimplementa essa spec: apenas renderiza os rótulos espelhados em `data/levels.json`, e `verify.html` lê o índice de atestações espelhado. O portal é somente leitura: não calcula o level nem certifica nada.
 
+## O que ele não faz
+
+- Não é um plugin instalável e não está no npm: o nome `dsh-plugin-portal` no npm pertence a um pacote não relacionado.
+- Não instala, atualiza, publica nem hospeda plugins — não há registry nem fonte de instalação por trás, e nenhum backend.
+- Não é dono do roster nem das contagens: `data/repos.json` é uma cópia literal de `dsh-kit/data/repos.json`, então atualizar é recopiar, não editar aqui.
+- Não calcula níveis de adoção nem atestações e nunca transforma evidência ausente em aprovação; apenas renderiza os dados espelhados.
+- Não é um site oficial, nem órgão de certificação, nem auditoria de segurança.
+- Não atualiza estrelas ou avaliações automaticamente e não oferece busca, filtro ou páginas de detalhe por plugin — isso está explicitamente fora do escopo da v1.
+
+## Tabela de capacidades
+
+| O que você pergunta | O que ele verifica | O que ele não julga |
+|---|---|---|
+| Quais plugins existem e como estão agrupados? | Renderiza um cartão por entrada do roster agrupado pelo `group`: nome, descrição de uma linha, contagem de ★, selo de estrelas ao vivo, selo de avaliação, link do GitHub | Se um plugin é bom, nem em que ordem deveria ser ranqueado |
+| O que este attestationId diz? | O `verify.html` consulta somente leitura o índice de atestações espelhado: sujeito, nota, claimLevel, datas, escopo, lista de exclusões, links de evidência; o expirado aparece como `stale` e o retirado como `withdrawn` | Se uma atestação deveria ser emitida, validada ou revogada; as notas nunca são convertidas em níveis |
+| Até que profundidade vai a adoção de um repositório? | Renderiza a projeção de níveis somente leitura de `data/levels.json`; um eixo sem evidência mostra `not-run` ou `not-measured` | Se um nível é merecido — o portal não pontua e nunca ordena por nível |
+| O portal é coerente consigo mesmo? | `node scripts/verify-portal.mjs` roda suas verificações numeradas: contrato do roster, script inline parseável, descrições e rótulos de grupo, sha256 da cópia literal, validade de levels e attestations, as duas páginas | Se os endpoints ao vivo do GitHub ou do npm estão acessíveis, ou se uma imagem de selo carrega no navegador |
+
 ## Compatibilidade
 
 - DeepSeek Harness: `dsh-v0.3.0-rc.1` (verificado em 2026-12-13)

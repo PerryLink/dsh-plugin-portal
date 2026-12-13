@@ -258,6 +258,24 @@ npm test                         # same gate, no install step (package.json has 
 - `dsh-plugin-doctor` 在其 JSON 报告中给出 ENTRY 投影；`dsh-plugin-certification` 解释了为什么它的 A–D 等级与这些层级正交。
 - 机器可读的 `spec/levels.json` 与审计工具位于私有的 `dsh-standards` 项目（草案；请向维护者索取）。本门户不发布也不重新实现该 spec：它只渲染 `data/levels.json` 中镜像的标签，`verify.html` 读取镜像的认证索引。本门户只读展示，不计算 level、不做认证。
 
+## 它不做什么
+
+- 它不是可安装插件，也不在 npm 上：npm 上的 `dsh-plugin-portal` 这个名字属于一个不相关的包。
+- 不安装、不更新、不发布、也不托管插件——背后没有 registry、没有安装源，也没有任何后端。
+- 不拥有 roster 与计数：`data/repos.json` 是 `dsh-kit/data/repos.json` 的逐字拷贝，刷新是重新拷贝，不是在本仓编辑。
+- 不计算采用深度，也不签发 attestation；没有证据的项永远不会被升级为通过，它只渲染镜像过来的数据。
+- 不是官方网站、不是认证机构，也不做安全审计。
+- 不自动刷新 stars/评分，也不提供搜索、筛选或单插件详情页——这些在 v1 里已明确排除。
+
+## 能力表
+
+| 你会问 | 它检查什么 | 它不判断什么 |
+|---|---|---|
+| 生态里有哪些插件、怎么分组？ | 按 roster 条目的 `group` 渲染卡片：名称、一句话简介、★ 数、实时 stars 徽章、评分徽章、GitHub 链接 | 插件好不好，或应该按什么顺序排名 |
+| 这个 attestationId 说了什么？ | `verify.html` 只读查验镜像的 attestation 索引：主体、等级、claimLevel、日期、范围、排除清单、证据链接；过期显示 `stale`，撤回显示 `withdrawn` | attestation 是否应该签发、核验或撤回；等级永远不会被换算成采用深度 |
+| 某个仓的采用深度到哪一层？ | 渲染 `data/levels.json` 的只读深度投影；没有证据的轴显示 `not-run` 或 `not-measured` | 这个深度是否应得——门户不做打分，也从不按深度排序 |
+| 门户自身数据一致吗？ | `node scripts/verify-portal.mjs` 跑它的编号检查：roster 契约、内联脚本可解析、简介与分组标签、逐字拷贝的 sha256、levels 与 attestations 合法性、两个页面 | 线上 GitHub/npm 端点是否可达，或徽章图片在浏览器里是否加载成功 |
+
 ## 兼容性
 
 - DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）

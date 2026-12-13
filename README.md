@@ -262,6 +262,24 @@ The ecosystem is moving to three **adoption depths**, not grades: **DSH-ENTRY** 
 - `dsh-plugin-doctor` exposes an ENTRY projection in its JSON report; `dsh-plugin-certification` explains why its A–D grades are orthogonal to the levels.
 - The machine-readable `spec/levels.json` and the audit tool live in the private `dsh-standards` project (draft; ask the maintainer). This portal does not ship or reimplement that spec: it only renders the labels mirrored in `data/levels.json`, and `verify.html` reads the mirrored attestation index. 本门户只读展示，不计算 level、不做认证。
 
+## What it does not do
+
+- It is not an installable plugin and it is not on npm: the `dsh-plugin-portal` name on npm belongs to an unrelated package.
+- It does not install, update, publish, or host plugins — there is no registry or install source behind it, and no backend at all.
+- It does not own the roster or the counts: `data/repos.json` is a verbatim copy of `dsh-kit/data/repos.json`, so a refresh is a re-copy, not an edit here.
+- It does not compute adoption levels or attestations and never upgrades missing evidence to a pass; it only renders the mirrored data.
+- It is not an official site, not a certification body, and not a security audit.
+- It does not auto-refresh stars or ratings and offers no search, filter, or per-plugin detail pages — that is explicitly out of scope for v1.
+
+## Capability table
+
+| You ask | What it checks | What it does not judge |
+|---|---|---|
+| Which plugins exist and how are they grouped? | Renders one card per roster entry grouped by its `group`: name, one-line blurb, ★ count, live stars badge, rating badge, GitHub link | Whether a plugin is good, or in what order it should be ranked |
+| What does this attestationId say? | `verify.html` looks the mirrored attestation index up read-only: subject, grade, claimLevel, dates, scope, excluded list, evidence links; expired renders `stale`, withdrawn renders `withdrawn` | Whether an attestation should be issued, validated, or revoked; grades are never converted into levels |
+| How deep is a repository's adoption? | Renders the read-only level projection from `data/levels.json`; an axis without evidence shows `not-run` or `not-measured` | Whether a level is deserved — the portal does no scoring and never sorts by level |
+| Is the portal itself consistent? | `node scripts/verify-portal.mjs` runs its numbered checks: roster contract, inline script parses, blurbs and group labels, verbatim-copy sha256, levels and attestations validity, both pages | Whether live GitHub or npm endpoints are reachable, or whether a badge image loads in a browser |
+
 ## 兼容性
 
 - DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
