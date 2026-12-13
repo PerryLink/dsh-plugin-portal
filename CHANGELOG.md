@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.0.12] - 2026-12-13
+
+### Changed
+
+- Regenerated the catalog snapshot after the 2026-12-13 real-asset README updates (same 174 active rows; readme lines/timestamps refreshed).
 ## [1.0.11] - 2026-12-13
 
 ### Changed
