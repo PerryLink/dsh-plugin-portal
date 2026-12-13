@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.0.24] - 2026-12-13
+
+### Fixed
+
+- Catalog snapshot rows for roster-only entries now carry a non-empty English summary (fixes the two empty `summary_en` rows caught by `verify-portal` after the Chinese-summary regeneration).
 ## [1.0.23] - 2026-12-13
 
 ### Fixed
