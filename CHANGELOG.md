@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.0.21] - 2026-12-13
+
+### Changed
+
+- Regenerated the catalog snapshot after tool-result batches TT–VV plus the first real CLI shell-card and Plugins-detail-card captures.
 ## [1.0.20] - 2026-12-13
 
 ### Changed
