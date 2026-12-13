@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.0.14] - 2026-12-13
+
+### Changed
+
+- Regenerated the catalog snapshot after the real tool-result asset batches (14 checker repos repointed to real UI screenshots).
 ## [1.0.13] - 2026-12-13
 
 ### Changed
