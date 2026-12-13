@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.0.22] - 2026-12-13
+
+### Changed
+
+- Regenerated the catalog snapshot after the real-asset completion batches (158/170 repos now carry real DSH Web UI captures; 12 documented exceptions).
 ## [1.0.21] - 2026-12-13
 
 ### Changed
