@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.0.23] - 2026-12-13
+
+### Fixed
+
+- Regenerated the catalog snapshot with Chinese summaries for the 17 infra/tooling rows that previously had none.
 ## [1.0.22] - 2026-12-13
 
 ### Changed
