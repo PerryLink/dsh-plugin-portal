@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.0.19] - 2026-12-13
+
+### Changed
+
+- Regenerated the catalog snapshot after tool-result asset batches T–W (16 more repos, including schema/fixture-based captures without quickstart samples).
 ## [1.0.18] - 2026-12-13
 
 ### Changed
