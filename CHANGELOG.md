@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Compatibility: accept DeepSeek Harness 0.3.x in `engines.dsh` (`<0.3.0` widened to `<0.4.0-0`); 0.2.x support unchanged.
+
 ## [1.0.26] - 2026-12-15
 
 ### Changed
