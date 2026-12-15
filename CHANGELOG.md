@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.0.26] - 2026-12-15
+
+### Changed
+
+- Catalog snapshot resynced with the final post-release dsh-kit refresh (182 rows; 85 row updates including the latest commit `updatedAt` and README line counts for the completed 2026-12-15 release waves). `node scripts/verify-portal.mjs` passes all 12 checks and the snapshot remains byte-identical to the dsh-kit copy; roster/levels/attestations are unchanged.
+- Version bump to `1.0.26`.
+
 ## [1.0.25] - 2026-12-15
 
 ### Changed
