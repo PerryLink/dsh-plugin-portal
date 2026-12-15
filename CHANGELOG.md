@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.0.25] - 2026-12-15
+
+### Changed
+
+- Catalog snapshot regenerated from the refreshed dsh-kit family registry: 182 rows (was 174), adding the new active family entries `dsh-audit-log`, `dsh-certification`, `dsh-fin-statement`, `dsh-insurance-claim`, `dsh-review-inbox`, `dsh-sanctions`, `dsh-famling` and `dsh-scaffold`. Every row keeps a non-empty Chinese summary and the snapshot remains byte-identical to the dsh-kit copy.
+- `data/repos.json` (98-entry curated roster) and `data/attestations.json` are unchanged; `node scripts/verify-portal.mjs` passes all 12 checks against the refreshed catalog.
+
 ## [1.0.24] - 2026-12-13
 
 ### Fixed
