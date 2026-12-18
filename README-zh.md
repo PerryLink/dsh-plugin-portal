@@ -7,7 +7,7 @@
 
 # dsh-plugin-portal
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -280,5 +280,5 @@ npm test                         # same gate, no install step (package.json has 
 
 ## 兼容性
 
-- DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
+- DeepSeek Harness：`dsh-v0.3.0-rc.4`（2026-12-18 验证）
 - Node 与运行时要求：见 `package.json#engines`

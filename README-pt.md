@@ -7,7 +7,7 @@
 
 # dsh-plugin-portal
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -278,5 +278,5 @@ O ecossistema caminha para três **profundidades de adoção**, não notas: **DS
 
 ## Compatibilidade
 
-- DeepSeek Harness: `dsh-v0.3.0-rc.1` (verificado em 2026-12-13)
+- DeepSeek Harness: `dsh-v0.3.0-rc.4` (verificado em 2026-12-18)
 - Requisitos de Node e runtime: ver `package.json#engines`
