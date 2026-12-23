@@ -6,6 +6,7 @@
 <title>PerryLink DSH Plugin Portal</title>
 <style>
   :root {
+    color-scheme: dark light;
     --bg: #0f1115;
     --panel: #171a21;
     --panel-2: #1d212b;
@@ -14,7 +15,74 @@
     --muted: #9aa3b2;
     --accent: #ff9f43;
     --link: #7fb3ff;
+    --lvl-ok-bg: #2a2015;
+    --lvl-ok-border: #6d4a23;
+    --lvl-bad-fg: #ffb4ae;
+    --lvl-bad-bg: #47201f;
+    --lvl-bad-border: #6d3230;
+    --st-frozen-bg: #16324a;
+    --st-frozen-fg: #9ecbff;
+    --st-frozen-border: #274d70;
+    --st-retired-bg: #47201f;
+    --st-retired-fg: #ffb4ae;
+    --st-retired-border: #6d3230;
+    --st-active-bg: #173a26;
+    --st-active-fg: #a9e6bd;
+    --st-active-border: #2c5a3d;
   }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      color-scheme: light;
+      --bg: #f6f8fa;
+      --panel: #ffffff;
+      --panel-2: #eef2f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #bc4c00;
+      --link: #0969da;
+      --lvl-ok-bg: #fff8c5;
+      --lvl-ok-border: #d4a72c;
+      --lvl-bad-fg: #cf222e;
+      --lvl-bad-bg: #ffebe9;
+      --lvl-bad-border: #ff8182;
+      --st-frozen-bg: #ddf4ff;
+      --st-frozen-fg: #0969da;
+      --st-frozen-border: #54aeff;
+      --st-retired-bg: #ffebe9;
+      --st-retired-fg: #cf222e;
+      --st-retired-border: #ff8182;
+      --st-active-bg: #dafbe1;
+      --st-active-fg: #1a7f37;
+      --st-active-border: #4ac26b;
+    }
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f8fa;
+    --panel: #ffffff;
+    --panel-2: #eef2f6;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #59636e;
+    --accent: #bc4c00;
+    --link: #0969da;
+    --lvl-ok-bg: #fff8c5;
+    --lvl-ok-border: #d4a72c;
+    --lvl-bad-fg: #cf222e;
+    --lvl-bad-bg: #ffebe9;
+    --lvl-bad-border: #ff8182;
+    --st-frozen-bg: #ddf4ff;
+    --st-frozen-fg: #0969da;
+    --st-frozen-border: #54aeff;
+    --st-retired-bg: #ffebe9;
+    --st-retired-fg: #cf222e;
+    --st-retired-border: #ff8182;
+    --st-active-bg: #dafbe1;
+    --st-active-fg: #1a7f37;
+    --st-active-border: #4ac26b;
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -97,13 +165,13 @@
     white-space: nowrap;
   }
   a.lvl:hover { border-color: var(--accent); text-decoration: underline; }
-  .lvl.runtime, .lvl.measured, .lvl.manual { border-style: solid; color: var(--accent); border-color: #6d4a23; background: #2a2015; }
-  .lvl.stale, .lvl.withdrawn, .lvl.failed, .lvl.blocked { border-style: solid; color: #ffb4ae; border-color: #6d3230; background: #47201f; }
+  .lvl.runtime, .lvl.measured, .lvl.manual { border-style: solid; color: var(--accent); border-color: var(--lvl-ok-border); background: var(--lvl-ok-bg); }
+  .lvl.stale, .lvl.withdrawn, .lvl.failed, .lvl.blocked { border-style: solid; color: var(--lvl-bad-fg); border-color: var(--lvl-bad-border); background: var(--lvl-bad-bg); }
   .lvl.not-run, .lvl.not-measured { color: var(--muted); }
   .status { font-size: 11px; font-weight: 700; letter-spacing: .02em; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .status.frozen { background: #16324a; color: #9ecbff; border: 1px solid #274d70; }
-  .status.retired { background: #47201f; color: #ffb4ae; border: 1px solid #6d3230; }
-  .status.active { background: #173a26; color: #a9e6bd; border: 1px solid #2c5a3d; }
+  .status.frozen { background: var(--st-frozen-bg); color: var(--st-frozen-fg); border: 1px solid var(--st-frozen-border); }
+  .status.retired { background: var(--st-retired-bg); color: var(--st-retired-fg); border: 1px solid var(--st-retired-border); }
+  .status.active { background: var(--st-active-bg); color: var(--st-active-fg); border: 1px solid var(--st-active-border); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag {
     font-size: 11px;
@@ -162,9 +230,16 @@
     border-top: 1px solid var(--border);
   }
   footer a { color: var(--link); }
+  .theme-toggle {
+    position: fixed; top: 14px; right: 16px; z-index: 100;
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 12px; cursor: pointer;
+  }
+  .theme-toggle:hover { border-color: var(--accent); }
 </style>
 </head>
 <body>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓 Theme</button>
 <header>
   <h1>PerryLink DSH Plugin Portal <span class="zh">· 插件门户</span></h1>
   <p>One-page directory of the @perrylink DeepSeek Harness plugin ecosystem · DeepSeek Harness 插件生态总览</p>
@@ -814,6 +889,32 @@ async function main() {
   statusFilter.addEventListener('change', apply);
   apply();
 }
+
+(function initThemeToggle() {
+  if (typeof document === 'undefined' || typeof document.getElementById !== 'function') return;
+  const btn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  if (!btn || !root || typeof root.setAttribute !== 'function') return;
+  const key = 'dsh-portal-theme';
+  const sys = () => (typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  function apply(mode) {
+    if (mode === 'dark' || mode === 'light') root.setAttribute('data-theme', mode);
+    else if (typeof root.removeAttribute === 'function') root.removeAttribute('data-theme');
+    const cur = (typeof root.getAttribute === 'function' && root.getAttribute('data-theme')) || sys();
+    btn.textContent = cur === 'dark' ? '☀️ Light' : '🌙 Dark';
+  }
+  let saved = null;
+  try { if (typeof localStorage !== 'undefined') saved = localStorage.getItem(key); } catch (_) {}
+  apply(saved);
+  if (typeof btn.addEventListener === 'function') {
+    btn.addEventListener('click', () => {
+      const cur = (typeof root.getAttribute === 'function' && root.getAttribute('data-theme')) || sys();
+      const next = cur === 'dark' ? 'light' : 'dark';
+      try { if (typeof localStorage !== 'undefined') localStorage.setItem(key, next); } catch (_) {}
+      apply(next);
+    });
+  }
+})();
 
 main().catch((error) => {
   document.getElementById('grid').textContent =
