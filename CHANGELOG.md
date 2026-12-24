@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.0.29] - 2026-12-24
+
+- Compatibility: align with DeepSeek Harness 0.4.0-alpha.1 (`dsh-v0.4.0-alpha.1`); refresh devDependencies/toolchain pins, append-only peer/engines clauses, and the five-language README verification stamps.
+
 ## [1.0.28] - 2026-12-20
 
 - Add v2 modules, tests and main-entry wiring.
