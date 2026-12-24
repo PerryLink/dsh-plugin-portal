@@ -6,6 +6,7 @@
 <title>Attestation verify · 评价记录查验 — PerryLink DSH Plugin Portal</title>
 <style>
   :root {
+    color-scheme: dark light;
     --bg: #0f1115;
     --panel: #171a21;
     --panel-2: #1d212b;
@@ -13,11 +14,63 @@
     --text: #e6e8ee;
     --muted: #9aa3b2;
     --accent: #ff9f43;
+    --btn-fg: #1a1208;
     --link: #7fb3ff;
     --ok: #7fd1a8;
     --warn: #ffb86b;
     --bad: #ff8d86;
+    --chip-ok-bg: #14261f;
+    --chip-ok-border: #2f5b47;
+    --chip-warn-bg: #2b1f13;
+    --chip-warn-border: #6b4a2a;
+    --chip-bad-bg: #2b1716;
+    --chip-bad-border: #6d3230;
   }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      color-scheme: light;
+      --bg: #f6f8fa;
+      --panel: #ffffff;
+      --panel-2: #eef2f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #bc4c00;
+      --btn-fg: #ffffff;
+      --link: #0969da;
+      --ok: #1a7f37;
+      --warn: #9a6700;
+      --bad: #cf222e;
+      --chip-ok-bg: #dafbe1;
+      --chip-ok-border: #4ac26b;
+      --chip-warn-bg: #fff8c5;
+      --chip-warn-border: #d4a72c;
+      --chip-bad-bg: #ffebe9;
+      --chip-bad-border: #ff8182;
+    }
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f8fa;
+    --panel: #ffffff;
+    --panel-2: #eef2f6;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #59636e;
+    --accent: #bc4c00;
+    --btn-fg: #ffffff;
+    --link: #0969da;
+    --ok: #1a7f37;
+    --warn: #9a6700;
+    --bad: #cf222e;
+    --chip-ok-bg: #dafbe1;
+    --chip-ok-border: #4ac26b;
+    --chip-warn-bg: #fff8c5;
+    --chip-warn-border: #d4a72c;
+    --chip-bad-bg: #ffebe9;
+    --chip-bad-border: #ff8182;
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -68,7 +121,7 @@
   button {
     font: inherit;
     font-weight: 700;
-    color: #1a1208;
+    color: var(--btn-fg);
     background: var(--accent);
     border: 1px solid var(--accent);
     border-radius: 8px;
@@ -109,9 +162,9 @@
     border: 1px solid var(--border);
     color: var(--muted);
   }
-  .chip.valid { color: var(--ok); border-color: #2f5b47; background: #14261f; }
-  .chip.stale { color: var(--warn); border-color: #6b4a2a; background: #2b1f13; }
-  .chip.withdrawn { color: var(--bad); border-color: #6d3230; background: #2b1716; }
+  .chip.valid { color: var(--ok); border-color: var(--chip-ok-border); background: var(--chip-ok-bg); }
+  .chip.stale { color: var(--warn); border-color: var(--chip-warn-border); background: var(--chip-warn-bg); }
+  .chip.withdrawn { color: var(--bad); border-color: var(--chip-bad-border); background: var(--chip-bad-bg); }
   .chip.inactive { color: var(--muted); border-color: var(--border); background: var(--bg); }
   .verdict-note { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
   .verdict-note strong { color: var(--text); }
@@ -159,9 +212,16 @@
   }
   footer a { color: var(--link); }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+  .theme-toggle {
+    position: fixed; top: 14px; right: 16px; z-index: 100;
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
+  }
+  .theme-toggle:hover { border-color: var(--accent); filter: none; }
 </style>
 </head>
 <body>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓 Theme</button>
 <header>
   <h1>Attestation verify <span class="zh">· 评价记录查验</span></h1>
   <p>Look up a DSH attestation ID in the portal's read-only mirror and read its subject, scope, status, evidence and disclaimer. 输入 attestationId，查看主体、范围、状态、证据与免责声明。</p>
@@ -511,6 +571,32 @@ function init() {
     verify(initial);
   }
 }
+
+(function initThemeToggle() {
+  if (typeof document === 'undefined' || typeof document.getElementById !== 'function') return;
+  const btn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  if (!btn || !root || typeof root.setAttribute !== 'function') return;
+  const key = 'dsh-portal-theme';
+  const sys = () => (typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  function apply(mode) {
+    if (mode === 'dark' || mode === 'light') root.setAttribute('data-theme', mode);
+    else if (typeof root.removeAttribute === 'function') root.removeAttribute('data-theme');
+    const cur = (typeof root.getAttribute === 'function' && root.getAttribute('data-theme')) || sys();
+    btn.textContent = cur === 'dark' ? '☀️ Light' : '🌙 Dark';
+  }
+  let saved = null;
+  try { if (typeof localStorage !== 'undefined') saved = localStorage.getItem(key); } catch (_) {}
+  apply(saved);
+  if (typeof btn.addEventListener === 'function') {
+    btn.addEventListener('click', () => {
+      const cur = (typeof root.getAttribute === 'function' && root.getAttribute('data-theme')) || sys();
+      const next = cur === 'dark' ? 'light' : 'dark';
+      try { if (typeof localStorage !== 'undefined') localStorage.setItem(key, next); } catch (_) {}
+      apply(next);
+    });
+  }
+})();
 
 if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', init);
