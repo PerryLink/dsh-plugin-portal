@@ -264,7 +264,7 @@ The ecosystem is moving to three **adoption depths**, not grades: **DSH-ENTRY** 
 
 - Public teaching copy: [dsh-plugin-guide/guide/standards.md](https://github.com/PerryLink/dsh-plugin-guide/blob/main/guide/standards.md)
 - `dsh-plugin-doctor` exposes an ENTRY projection in its JSON report; `dsh-plugin-certification` explains why its A–D grades are orthogonal to the levels.
-- The machine-readable `spec/levels.json` and the audit tool live in the private `dsh-standards` project (draft; ask the maintainer). This portal does not ship or reimplement that spec: it only renders the labels mirrored in `data/levels.json`, and `verify.html` reads the mirrored attestation index. 本门户只读展示，不计算 level、不做认证。
+- The machine-readable `spec/levels.json` and the audit tool live in [`dsh-standards`](https://github.com/PerryLink/dsh-standards) (with normative clauses in [`dsh-plugin-spec`](https://github.com/PerryLink/dsh-plugin-spec)). This portal does not ship or reimplement that spec: it only renders the labels mirrored in `data/levels.json`, and `verify.html` reads the mirrored attestation index. 本门户只读展示，不计算 level、不做认证。
 
 ## What it does not do
 
