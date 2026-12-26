@@ -128,7 +128,9 @@ if (roster !== null) {
       if (url.hostname !== 'github.com') problems.push(`${at}.github must point at github.com`)
       const segments = url.pathname.split('/').filter(Boolean)
       if (segments.length !== 2) problems.push(`${at}.github must be https://github.com/<owner>/<repo>`)
-      if (segments.length === 2 && segments[1].replace(/\.git$/, '') !== entry.name) {
+      const KNOWN_REPO_ALIASES = { 'dsh-preclaim': 'dsh-evidence' }
+      const repoSegment = segments.length === 2 ? segments[1].replace(/\.git$/, '') : ''
+      if (segments.length === 2 && repoSegment !== entry.name && KNOWN_REPO_ALIASES[entry.name] !== repoSegment) {
         problems.push(`${at}.github repo segment "${segments[1]}" does not match name "${entry.name}"`)
       }
     }

@@ -1,6 +1,6 @@
 {
-  "_source": "Synced copy of dsh-kit/data/repos.json (https://github.com/PerryLink/dsh-kit). That file is the source of truth for the roster, the star counts and each entry's maintenance `status`; re-copy it here to refresh this portal. Upstream sha256: 537b905c20584bdaff992365987cb742516fcb820255ee253d9cd1ba709f1928 (recorded 2026-12-24; scripts/verify-portal.mjs fails when the upstream file no longer hashes to this, or when the two rosters stop matching verbatim).",
-  "updatedAt": "2026-11-04",
+  "_source": "Synced copy of dsh-kit/data/repos.json (https://github.com/PerryLink/dsh-kit). That file is the source of truth for the roster, the star counts and each entry's maintenance `status`; re-copy it here to refresh this portal. Upstream sha256: ac7ab1e44766817d7a90e084f41a9e8d8b2a4d2231c6868d62c3a1a668279ea0 (recorded 2026-12-26; scripts/verify-portal.mjs fails when the upstream file no longer hashes to this, or when the two rosters stop matching verbatim).",
+  "updatedAt": "2026-12-25",
   "note": "Registry of the @perrylink dsh plugin ecosystem (99 plugin repos + this kit). Star counts re-read on 2026-10-19; `status` re-derived on 2026-10-31. `status` is the maintenance state: active, frozen (no new features, only real breakages fixed), retired (npm-deprecated). The roster rule is the same one plugins.txt uses: `dsh.bundle.patch` declared, published, and not retired.",
   "repos": [
     {
@@ -783,6 +783,30 @@
       "name": "dsh-warranty-calc",
       "github": "https://github.com/PerryLink/dsh-warranty-calc",
       "group": "质量",
+      "role": "plugin",
+      "star": 0,
+      "status": "active"
+    },
+    {
+      "name": "dsh-preclaim",
+      "github": "https://github.com/Phocinae/dsh-evidence",
+      "group": "安全",
+      "role": "plugin",
+      "star": 0,
+      "status": "active"
+    },
+    {
+      "name": "dsh-batch-triage",
+      "github": "https://github.com/Phocinae/dsh-batch-triage",
+      "group": "质量",
+      "role": "plugin",
+      "star": 0,
+      "status": "active"
+    },
+    {
+      "name": "dsh-context-verdict",
+      "github": "https://github.com/Phocinae/dsh-context-verdict",
+      "group": "会话",
       "role": "plugin",
       "star": 0,
       "status": "active"
