@@ -24,14 +24,14 @@
 
 ### Changed
 
-- Catalog snapshot resynced with the final post-release dsh-kit refresh (182 rows; 85 row updates including the latest commit `updatedAt` and README line counts for the completed 2026-12-15 release waves). `node scripts/verify-portal.mjs` passes all 12 checks and the snapshot remains byte-identical to the dsh-kit copy; roster/levels/attestations are unchanged.
+- Catalog snapshot resynced with the final post-release perrylink-dsh-kit refresh (182 rows; 85 row updates including the latest commit `updatedAt` and README line counts for the completed 2026-12-15 release waves). `node scripts/verify-portal.mjs` passes all 12 checks and the snapshot remains byte-identical to the perrylink-dsh-kit copy; roster/levels/attestations are unchanged.
 - Version bump to `1.0.26`.
 
 ## [1.0.25] - 2026-12-15
 
 ### Changed
 
-- Catalog snapshot regenerated from the refreshed dsh-kit family registry: 182 rows (was 174), adding the new active family entries `dsh-audit-log`, `dsh-certification`, `dsh-fin-statement`, `dsh-insurance-claim`, `dsh-review-inbox`, `dsh-sanctions`, `dsh-famling` and `dsh-scaffold`. Every row keeps a non-empty Chinese summary and the snapshot remains byte-identical to the dsh-kit copy.
+- Catalog snapshot regenerated from the refreshed perrylink-dsh-kit family registry: 182 rows (was 174), adding the new active family entries `dsh-audit-log`, `dsh-certification`, `dsh-fin-statement`, `dsh-insurance-claim`, `dsh-review-inbox`, `dsh-sanctions`, `dsh-famling` and `dsh-scaffold`. Every row keeps a non-empty Chinese summary and the snapshot remains byte-identical to the perrylink-dsh-kit copy.
 - `data/repos.json` (98-entry curated roster) and `data/attestations.json` are unchanged; `node scripts/verify-portal.mjs` passes all 12 checks against the refreshed catalog.
 
 ## [1.0.24] - 2026-12-13
@@ -103,15 +103,15 @@
 
 ### Changed
 
-- `data/catalog.json` regenerated from the converged `dsh-kit/data/family.json` roster: 172 → 174 entries. The new rows are `advisers` (npm `dsh-advisers`) and `jevcore` (npm `jevcore-dsh`), two active repositories that were missing from the family roster; check 12 keeps the snapshot self-consistent and identical to the sibling `dsh-kit` copy.
+- `data/catalog.json` regenerated from the converged `perrylink-dsh-kit/data/family.json` roster: 172 → 174 entries. The new rows are `advisers` (npm `dsh-advisers`) and `jevcore` (npm `jevcore-dsh`), two active repositories that were missing from the family roster; check 12 keeps the snapshot self-consistent and identical to the sibling `perrylink-dsh-kit` copy.
 - Version bump to `1.0.11`.
 
 ## [1.0.10] - 2026-12-13
 
 ### Fixed
 
-- `data/catalog.json` is now generated from the current `dsh-kit/data/family.json` active roster (172 entries) instead of a stale dated preflight batch; the kit and portal copies are regenerated from the same bytes and must match.
-- `verify-portal.mjs` check 12 guards the snapshot: `count` equals the row count, ids and repos are unique, required display fields are non-empty, and the file is identical to the sibling `dsh-kit/data/catalog.json` when that checkout is present (self-consistency only on a bare checkout).
+- `data/catalog.json` is now generated from the current `perrylink-dsh-kit/data/family.json` active roster (172 entries) instead of a stale dated preflight batch; the kit and portal copies are regenerated from the same bytes and must match.
+- `verify-portal.mjs` check 12 guards the snapshot: `count` equals the row count, ids and repos are unique, required display fields are non-empty, and the file is identical to the sibling `perrylink-dsh-kit/data/catalog.json` when that checkout is present (self-consistency only on a bare checkout).
 
 ## [1.0.9] - 2026-12-13
 

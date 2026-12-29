@@ -30,7 +30,7 @@
 //      links evidence when a record has one.
 //  12. data/catalog.json is the generated search snapshot: `count` matches the
 //      rows, ids and repos are unique, every row carries the display fields the
-//      cards render, and the file is identical to the sibling dsh-kit snapshot
+//      cards render, and the file is identical to the sibling perrylink-dsh-kit snapshot
 //      when that checkout is present. Self-consistency alone is asserted on a
 //      bare portal checkout, so the gate stays green there.
 //
@@ -235,11 +235,11 @@ if (probe !== null && roster !== null) {
 }
 
 // --------------------------------------------------- 6. upstream roster parity
-const kitRosterPath = resolve(ROOT, '..', 'dsh-kit', 'data', 'repos.json')
+const kitRosterPath = resolve(ROOT, '..', 'perrylink-dsh-kit', 'data', 'repos.json')
 if (roster === null) {
   skip('check 6: roster did not parse, upstream parity not evaluated')
 } else if (!existsSync(kitRosterPath)) {
-  skip('check 6: sibling dsh-kit checkout absent - roster parity is not verifiable on this runner')
+  skip('check 6: sibling perrylink-dsh-kit checkout absent - roster parity is not verifiable on this runner')
 } else {
   const kitText = readText(kitRosterPath)
   const recorded = /sha256:\s*([0-9a-fA-F]{64})/.exec(roster._source)?.[1]
@@ -247,7 +247,7 @@ if (roster === null) {
   if (recorded === undefined) {
     fail('check 6: data/repos.json _source does not record the upstream sha256')
   } else if (recorded.toLowerCase() !== actual) {
-    fail(`check 6: upstream dsh-kit/data/repos.json changed (sha256 ${actual.slice(0, 12)}… != recorded ${recorded.slice(0, 12)}…) - re-copy it and update _source`)
+    fail(`check 6: upstream perrylink-dsh-kit/data/repos.json changed (sha256 ${actual.slice(0, 12)}… != recorded ${recorded.slice(0, 12)}…) - re-copy it and update _source`)
   } else {
     ok(`check 6: recorded upstream sha256 matches (${actual.slice(0, 12)}…)`)
   }
@@ -636,8 +636,8 @@ if (probe !== null && html !== null) {
 }
 
 // ------------------------------------------------- 12. catalog snapshot
-// data/catalog.json is generated from the dsh-kit family roster by
-// `dsh-kit/scripts/gen-catalog.mjs` and rendered directly by index.html (with
+// data/catalog.json is generated from the perrylink-dsh-kit family roster by
+// `perrylink-dsh-kit/scripts/gen-catalog.mjs` and rendered directly by index.html (with
 // the roster as its fallback). A duplicated or half-copied row is
 // user-visible, so the snapshot is checked here even on a bare portal
 // checkout; the sibling kit copy is the generator's other output, and when that
@@ -706,18 +706,18 @@ if (catalog !== null) {
 
   // Parity with the generator's other output. A portal-only checkout (CI) has
   // no sibling, so cross-repo parity reports skip instead of failing there.
-  const kitCatalogPath = resolve(ROOT, '..', 'dsh-kit', 'data', 'catalog.json')
+  const kitCatalogPath = resolve(ROOT, '..', 'perrylink-dsh-kit', 'data', 'catalog.json')
   let kitCatalog = null
   if (existsSync(kitCatalogPath)) {
     try {
       kitCatalog = JSON.parse(readText(kitCatalogPath))
     } catch (error) {
-      problems.push(`sibling dsh-kit/data/catalog.json does not parse: ${error.message}`)
+      problems.push(`sibling perrylink-dsh-kit/data/catalog.json does not parse: ${error.message}`)
     }
   }
   if (kitCatalog !== null && JSON.stringify(canon(catalog)) !== JSON.stringify(canon(kitCatalog))) {
     problems.push(
-      `data/catalog.json differs from the sibling dsh-kit snapshot (${rowCount} rows here vs ${Array.isArray(kitCatalog.plugins) ? kitCatalog.plugins.length : '?'} there) - regenerate with dsh-kit/scripts/gen-catalog.mjs and commit both copies`,
+      `data/catalog.json differs from the sibling perrylink-dsh-kit snapshot (${rowCount} rows here vs ${Array.isArray(kitCatalog.plugins) ? kitCatalog.plugins.length : '?'} there) - regenerate with perrylink-dsh-kit/scripts/gen-catalog.mjs and commit both copies`,
     )
   }
 
@@ -725,8 +725,8 @@ if (catalog !== null) {
     for (const problem of problems) fail(`check 12: ${problem}`)
   } else {
     ok(`check 12: data/catalog.json is self-consistent (${rowCount} rows, count matches, unique ids/repos, required display fields non-empty)`)
-    if (kitCatalog === null) skip('check 12: sibling dsh-kit catalog absent - cross-repo parity is not verifiable on this runner')
-    else ok('check 12: data/catalog.json is identical to the sibling dsh-kit snapshot')
+    if (kitCatalog === null) skip('check 12: sibling perrylink-dsh-kit catalog absent - cross-repo parity is not verifiable on this runner')
+    else ok('check 12: data/catalog.json is identical to the sibling perrylink-dsh-kit snapshot')
   }
 }
 

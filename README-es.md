@@ -21,18 +21,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-plugin-portal-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="Diagrama de estructura de dsh-plugin-portal: dsh-kit/data/repos.json se copia tal cual en data/repos.json (con un sha256 en _source); index.html renderiza 99 tarjetas agrupadas mientras verify.html lee data/levels.json y el espejo data/attestations.json sin conexión; node scripts/verify-portal.mjs ejecuta las comprobaciones 1 a 12 sin dependencias e imprime los recuentos">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-flow-v5-light.svg" width="100%" alt="Diagrama de estructura de dsh-plugin-portal: perrylink-dsh-kit/data/repos.json se copia tal cual en data/repos.json (con un sha256 en _source); index.html renderiza 99 tarjetas agrupadas mientras verify.html lee data/levels.json y el espejo data/attestations.json sin conexión; node scripts/verify-portal.mjs ejecuta las comprobaciones 1 a 12 sin dependencias e imprime los recuentos">
 </picture>
 
 *Estructura: data/repos.json → index.html / verify.html → compuerta. Las etiquetas del diagrama son rutas, nombres de archivo y el comando de la compuerta reales, por eso una sola imagen sirve para los cinco idiomas.*
 
 ## Panorama del ecosistema
 
-![dsh-plugin-portal: mockup ilustrativo (salida real renderizada) en terminal de node scripts/verify-portal.mjs en un checkout limpio — las comprobaciones 1, 2, 4 y 9 pasan, la 6 se omite sin el checkout hermano dsh-kit, los recuentos muestran 99 entradas en 18 grupos y la compuerta termina con verify-portal: PASS](https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-demo.gif)
+![dsh-plugin-portal: mockup ilustrativo (salida real renderizada) en terminal de node scripts/verify-portal.mjs en un checkout limpio — las comprobaciones 1, 2, 4 y 9 pasan, la 6 se omite sin el checkout hermano perrylink-dsh-kit, los recuentos muestran 99 entradas en 18 grupos y la compuerta termina con verify-portal: PASS](https://raw.githubusercontent.com/PerryLink/dsh-plugin-portal/main/docs/assets/dsh-plugin-portal-demo.gif)
 
-*Animación: node scripts/verify-portal.mjs re-ejecutado el 2026-11-21 desde un checkout limpio — la comprobación 6 se omite porque falta el checkout hermano dsh-kit, exactamente como en un runner de CI. stdout real, sin llamadas de red.*
+*Animación: node scripts/verify-portal.mjs re-ejecutado el 2026-11-21 desde un checkout limpio — la comprobación 6 se omite porque falta el checkout hermano perrylink-dsh-kit, exactamente como en un runner de CI. stdout real, sin llamadas de red.*
 
-El portal renderiza el registro completo que sigue [`dsh-kit/data/repos.json`](https://github.com/PerryLink/dsh-kit/blob/main/data/repos.json): cada entrada del roster, los plugins más el repositorio de infraestructura `dsh-scaffold`. Cada tarjeta muestra el **nombre** del repo, una **descripción de una línea**, su **número de ★**, dos **badges de shields.io** (estrellas de GitHub en vivo + un badge de valoración estático) y el **enlace a GitHub**. Los recuentos autoritativos los imprime `node scripts/verify-portal.mjs` (el README evita deliberadamente congelar una cifra).
+El portal renderiza el registro completo que sigue [`perrylink-dsh-kit/data/repos.json`](https://github.com/PerryLink/dsh-kit/blob/main/data/repos.json): cada entrada del roster, los plugins más el repositorio de infraestructura `dsh-scaffold`. Cada tarjeta muestra el **nombre** del repo, una **descripción de una línea**, su **número de ★**, dos **badges de shields.io** (estrellas de GitHub en vivo + un badge de valoración estático) y el **enlace a GitHub**. Los recuentos autoritativos los imprime `node scripts/verify-portal.mjs` (el README evita deliberadamente congelar una cifra).
 [![dshfind](https://dshfind.com/api/badge/PerryLink/dsh-plugin-portal?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-plugin-portal?ref=badge)
 [![CI](https://github.com/PerryLink/dsh-plugin-portal/actions/workflows/ci.yml/badge.svg)](https://github.com/PerryLink/dsh-plugin-portal/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -69,7 +69,7 @@ Los recuentos por grupo los imprime la compuerta (`node scripts/verify-portal.mj
 Los P0 — lo imprescindible del portal — están **hechos** para la v1:
 
 - **Portal estático v1** ✅ — `index.html` es un solo archivo con CSS/JS en línea; cero dependencias externas de runtime.
-- **Sincronización de la fuente de datos** ✅ — `data/repos.json` es una copia literal de `dsh-kit/data/repos.json` (más una nota de sincronización `_source`).
+- **Sincronización de la fuente de datos** ✅ — `data/repos.json` es una copia literal de `perrylink-dsh-kit/data/repos.json` (más una nota de sincronización `_source`).
 - **Render agrupado** ✅ — una tarjeta por entrada del roster, agrupadas por `group`.
 - **Badges de calidad** ✅ — `img.shields.io/github/stars/…` en vivo + un badge de valoración estático por tarjeta; sin autohosting.
 
@@ -77,7 +77,7 @@ P1/P2 (ya incluidos en esta revisión): chips de nivel de adopción de solo lect
 
 ## Señales de calidad
 
-Cada tarjeta muestra dos señales de calidad: el **número de ★** del roster (instantánea sincronizada) y un **badge de estrellas en vivo** de GitHub vía shields.io. El badge de valoración estático refleja el valor `star` sincronizado. Estas señales son solo de visualización — el portal no puntúa nada por su cuenta; la puntuación vive en `dsh-kit`.
+Cada tarjeta muestra dos señales de calidad: el **número de ★** del roster (instantánea sincronizada) y un **badge de estrellas en vivo** de GitHub vía shields.io. El badge de valoración estático refleja el valor `star` sincronizado. Estas señales son solo de visualización — el portal no puntúa nada por su cuenta; la puntuación vive en `perrylink-dsh-kit`.
 
 ## Visualización de solo lectura
 
@@ -93,8 +93,8 @@ El portal **solo muestra** niveles de adopción y atestaciones: **no calcula un 
 dsh-plugin-portal/
 ├── index.html              # 单文件门户（内联 CSS/JS，无外部运行时依赖）
 ├── verify.html             # attestationId 只读查验（零依赖、静态、无构建）
-├── data/repos.json         # 从 dsh-kit/data/repos.json 复制的清单（见 _source 注释）
-├── data/catalog.json       # 由 dsh-kit/scripts/gen-catalog.mjs 从 family.json 的 active 仓生成的搜索快照（与 kit 侧逐字一致）
+├── data/repos.json         # 从 perrylink-dsh-kit/data/repos.json 复制的清单（见 _source 注释）
+├── data/catalog.json       # 由 perrylink-dsh-kit/scripts/gen-catalog.mjs 从 family.json 的 active 仓生成的搜索快照（与 kit 侧逐字一致）
 ├── data/levels.json        # 三层采用深度的只读投影（不计算 level）
 ├── data/attestations.json  # 标准仓 publish/attestations/index.json 的镜像
 ├── scripts/verify-portal.mjs # 零依赖门禁（roster + levels + attestations + pages）
@@ -102,7 +102,7 @@ dsh-plugin-portal/
 └── README.md               # 本文件
 ```
 
-`data/repos.json` **no** es la fuente de la verdad: [`dsh-kit/data/repos.json`](https://github.com/PerryLink/dsh-kit/blob/main/data/repos.json) es el dueño del roster y de los recuentos de estrellas. Para refrescar este portal, vuelve a copiar ese archivo sobre `data/repos.json`.
+`data/repos.json` **no** es la fuente de la verdad: [`perrylink-dsh-kit/data/repos.json`](https://github.com/PerryLink/dsh-kit/blob/main/data/repos.json) es el dueño del roster y de los recuentos de estrellas. Para refrescar este portal, vuelve a copiar ese archivo sobre `data/repos.json`.
 
 ## Vista previa local
 
@@ -129,13 +129,13 @@ Imprime los recuentos autoritativos (entradas, grupos, por grupo) y comprueba:
 3. que el script en línea de `index.html` parsea (`new vm.Script`) y se ejecuta bajo un stub de DOM;
 4. que cada entrada del roster tiene un blurb en `DESCRIPTIONS` y cada grupo una etiqueta `GROUP_EN` — una entrada cuyo blurb aún no haya llegado debe estar registrada en `PENDING_DESCRIPTION` (la allowlist deliberada), o la compuerta falla;
 5. que los badges de estrellas derivan su owner de `repo.github`, incluidos los owners de terceros (`pan17/dsh-wechat`) — sin ningún owner codificado a mano;
-6. que `data/repos.json` es una **copia literal** del `dsh-kit/data/repos.json` upstream salvo `_source`, y que el sha256 registrado en `_source` sigue coincidiendo con ese archivo. En un runner sin el checkout hermano del kit (CI) esta comprobación informa `skip` en lugar de fallar, así que la compuerta nunca se pone en rojo por un motivo que el runner no pueda arreglar;
+6. que `data/repos.json` es una **copia literal** del `perrylink-dsh-kit/data/repos.json` upstream salvo `_source`, y que el sha256 registrado en `_source` sigue coincidiendo con ese archivo. En un runner sin el checkout hermano del kit (CI) esta comprobación informa `skip` en lugar de fallar, así que la compuerta nunca se pone en rojo por un motivo que el runner no pueda arreglar;
 7. que el README no congela un recuento;
 8. que `data/levels.json` solo referencia repos del roster, cubre todos ellos, usa el enum de estado por nivel, y cada estado `runtime` / `measured` / `manual` lleva un `evidence.url` `https` — `not-run` nunca se asciende a aprobado;
 9. que `data/attestations.json` replica el índice del repositorio estándar con `attestationId`s únicos, fechas `expiresAt` reales, detalle para cada registro y **ningún campo `level` en ninguna parte** (un grado es ortogonal a un nivel de adopción);
 10. que `verify.html` parsea, muestra 非官方 · 非认证 · 非安全审计 en la misma vista, y clasifica un registro caducado o retirado como `stale` / `withdrawn` — nunca `valid`;
 11. que `index.html` renderiza la fila opcional de nivel desde `data/levels.json`, muestra `not-run` / `not-measured` en lugar de un badge vacío y enlaza la evidencia cuando un registro la tiene;
-12. que `data/catalog.json` es la instantánea de búsqueda generada — `count` coincide con las filas, los ids y repos son únicos, cada fila lleva los campos de visualización que renderizan las tarjetas, y la copia es idéntica a la instantánea hermana `dsh-kit/data/catalog.json` cuando ese checkout existe (un checkout limpio solo comprueba la coherencia interna, así que la compuerta nunca falla por un archivo que el runner no puede ver).
+12. que `data/catalog.json` es la instantánea de búsqueda generada — `count` coincide con las filas, los ids y repos son únicos, cada fila lleva los campos de visualización que renderizan las tarjetas, y la copia es idéntica a la instantánea hermana `perrylink-dsh-kit/data/catalog.json` cuando ese checkout existe (un checkout limpio solo comprueba la coherencia interna, así que la compuerta nunca falla por un archivo que el runner no puede ver).
 
 Dos comportamientos que conviene conocer al leer una tarjeta: el owner del badge de estrellas procede de la propia URL `github` de la entrada del roster, y una entrada del roster sin blurb renderiza el marcador visible **`description not synced`** (acento, cursiva) más un `console.warn` en lugar de mostrar silenciosamente texto de relleno.
 
@@ -262,7 +262,7 @@ El ecosistema avanza hacia tres **profundidades de adopción**, no notas: **DSH-
 
 - No es un plugin instalable y no está en npm: el nombre `dsh-plugin-portal` en npm pertenece a un paquete no relacionado.
 - No instala, actualiza, publica ni aloja plugins: no hay un registry ni una fuente de instalación detrás, y tampoco hay backend.
-- No es dueño del roster ni de los recuentos: `data/repos.json` es una copia literal de `dsh-kit/data/repos.json`, así que refrescar es volver a copiar, no editar aquí.
+- No es dueño del roster ni de los recuentos: `data/repos.json` es una copia literal de `perrylink-dsh-kit/data/repos.json`, así que refrescar es volver a copiar, no editar aquí.
 - No calcula niveles de adopción ni atestaciones, y nunca convierte la evidencia ausente en un aprobado; solo renderiza los datos espejados.
 - No es un sitio oficial, ni un organismo de certificación, ni una auditoría de seguridad.
 - No actualiza automáticamente las estrellas ni las valoraciones, y no ofrece búsqueda, filtros ni páginas de detalle por plugin: eso queda explícitamente fuera del alcance de la v1.
