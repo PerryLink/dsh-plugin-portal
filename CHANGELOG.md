@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-31
+
+- Add federated registry index merger and verification suite (`scripts/registry-federation.mjs`, `test/registry-federation.test.mjs`) supporting multi-source registry federation, deduplication, and provenance metadata.
+- Align Node engine baseline to `^24.22.3 || >=26.13.1` and refresh six-language README verification stamps (keeping `data/repos.json` and `data/catalog.json` byte-identical to sibling `perrylink-dsh-kit`).
+
 ## [1.0.30] - 2026-12-29
 
 - Sync `data/catalog.json` with the renamed `perrylink-dsh-kit` package entry.

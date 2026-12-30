@@ -6,10 +6,10 @@
 
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
-**Zero-dependency static portal for the @perrylink DeepSeek Harness plugin ecosystem**
+**Zero-dependency static portal for the @perrylink DeepSeek Harness plugin ecosystem (with `1.1.0` federated registry merger `scripts/registry-federation.mjs`)**
 
 <!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
+> Compatibility: DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `^24.22.3 || >=26.13.1` · License `Apache-2.0`
 <!-- /automd:compat -->
 
 > Community plugin maintained by PerryLink (not affiliated with DeepSeek).

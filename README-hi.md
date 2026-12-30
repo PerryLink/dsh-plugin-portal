@@ -7,13 +7,13 @@
 
 # dsh-plugin-portal
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.4.0-rc.1` (2026-12-24).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.4.1-alpha.1` (2026-12-31, Node `^24.22.3 || >=26.13.1`, v1.1.0).
 
 [English](README-en.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 </div>
 
-**PerryLink DSH प्लगइन पोर्टल** — बिना निर्भरता वाला स्थिर पोर्टल जो @perrylink DeepSeek Harness प्लगइन पारिस्थितिकी को समूहित कार्ड के रूप में रेंडर करता है: एक ही पृष्ठ, कोई build चरण नहीं, कोई runtime फ़्रेमवर्क नहीं।
+**PerryLink DSH प्लगइन पोर्टल** — बिना निर्भरता वाला स्थिर पोर्टल जो @perrylink DeepSeek Harness प्लगइन पारिस्थितिकी को समूहित कार्ड के रूप में रेंडर करता है: एक ही पृष्ठ, कोई build चरण नहीं, कोई runtime फ़्रेमवर्क नहीं; `1.1.0` से इसमें बिना निर्भरता वाला फ़ेडरेटेड रजिस्ट्री एग्रीगेटर (`scripts/registry-federation.mjs`) भी शामिल है।
 
 > बिना निर्भरता वाला स्थिर पोर्टल: एक ही पृष्ठ, कोई build चरण नहीं, कोई runtime फ़्रेमवर्क नहीं, @perrylink DeepSeek Harness प्लगइन पारिस्थितिकी समूहित कार्ड के रूप में रेंडर होती है।
 

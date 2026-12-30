@@ -7,13 +7,13 @@
 
 # dsh-plugin-portal
 
-Última verificación: DeepSeek Harness `dsh-v0.4.0-rc.1` (2026-12-24).
+Última verificación: DeepSeek Harness `dsh-v0.4.1-alpha.1` (2026-12-31, Node `^24.22.3 || >=26.13.1`, v1.1.0).
 
 [English](README-en.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 </div>
 
-**Portal de plugins PerryLink DSH** — un portal estático sin dependencias que renderiza el ecosistema de plugins de @perrylink DeepSeek Harness como tarjetas agrupadas: una sola página, sin paso de build y sin framework en runtime.
+**Portal de plugins PerryLink DSH** — un portal estático sin dependencias que renderiza el ecosistema de plugins de @perrylink DeepSeek Harness como tarjetas agrupadas: una sola página, sin paso de build y sin framework en runtime; desde `1.1.0` incluye también un agregador federado de registros sin dependencias (`scripts/registry-federation.mjs`).
 
 > Portal estático sin dependencias: una sola página, sin paso de build y sin framework en runtime, con el ecosistema de plugins de @perrylink DeepSeek Harness renderizado como tarjetas agrupadas.
 

@@ -7,15 +7,15 @@
 
 # dsh-plugin-portal
 
-最近一次核验：DeepSeek Harness `dsh-v0.4.1-alpha.1`（2026-12-29，Node `^24.22.3 || >=26.13.1`）。
+最近一次核验：DeepSeek Harness `dsh-v0.4.1-alpha.1`（2026-12-31，Node `^24.22.3 || >=26.13.1`，版本 `1.1.0`）。
 
 [English](README-en.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 </div>
 
-**PerryLink DSH 插件门户** — a zero-dependency static portal that renders the @perrylink DeepSeek Harness plugin ecosystem as grouped cards, one page, no build step, no runtime framework.
+**PerryLink DSH 插件门户** — a zero-dependency static portal that renders the @perrylink DeepSeek Harness plugin ecosystem as grouped cards, one page, no build step, no runtime framework; since `1.1.0`, also ships a zero-dependency federated registry merger (`scripts/registry-federation.mjs`).
 
-> **English** · 这是一个零依赖的静态门户：单页、无构建步骤、无运行时框架，按分组渲染 @perrylink DeepSeek Harness 插件生态的卡片。
+> **English** · 这是一个零依赖的静态门户：单页、无构建步骤、无运行时框架，按分组渲染 @perrylink DeepSeek Harness 插件生态的卡片，并自 `1.1.0` 起内置零依赖多源联邦注册表合并器（`scripts/registry-federation.mjs`）。
 
 ---
 
