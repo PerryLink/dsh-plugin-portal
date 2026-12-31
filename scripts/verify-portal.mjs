@@ -350,6 +350,9 @@ if (levels !== null) {
   if (levels.source === null || typeof levels.source !== 'object' || Array.isArray(levels.source)) {
     problems.push('source must be an object describing the read-only upstream')
   }
+  if (Object.prototype.hasOwnProperty.call(levels, 'level')) {
+    problems.push('levels root object must not carry a forged level field')
+  }
   if (!Array.isArray(levels.levels)) {
     problems.push('levels must be an array')
   } else if (roster !== null) {
@@ -357,6 +360,9 @@ if (levels !== null) {
     const seen = new Set()
     for (const [index, row] of levels.levels.entries()) {
       const at = `levels[${index}]`
+      if (row && typeof row === 'object' && Object.prototype.hasOwnProperty.call(row, 'level')) {
+        problems.push(`${at} must not carry a forged level field`)
+      }
       if (typeof row?.repo !== 'string' || row.repo.length === 0) {
         problems.push(`${at}.repo must be a non-empty string`)
       } else if (!rosterNames.has(row.repo)) {
@@ -470,13 +476,13 @@ if (attestations !== null) {
         problems.push(`${at}.file must be a safe publish/attestations/<name>.json path`)
       }
       if (isCalendarDate(item?.expiresAt) && item.status === 'active' && Date.parse(`${item.expiresAt}T23:59:59Z`) < Date.now()) {
-        notice(`check 9: ${item.attestationId} is declared active but expiresAt has passed - verify.html renders it stale; refresh the mirror and the upstream record`)
+        problems.push(`${item.attestationId} is declared active but expiresAt (${item.expiresAt}) has passed`)
       }
     }
 
-    const entryLevels = findLevelKeys(attestations.attestations, 'attestations')
-    if (entryLevels.length > 0) {
-      problems.push(`attestation entries must not carry a level field (A-D is orthogonal to ENTRY/FLOW/BOOST): ${entryLevels.join(', ')}`)
+    const rootAndEntryLevels = findLevelKeys(attestations, 'attestations')
+    if (rootAndEntryLevels.length > 0) {
+      problems.push(`attestations must not carry a level field (A-D is orthogonal to ENTRY/FLOW/BOOST): ${rootAndEntryLevels.join(', ')}`)
     }
 
     const records = attestations.records
